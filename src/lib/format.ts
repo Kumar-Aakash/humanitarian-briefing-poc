@@ -1,26 +1,11 @@
-const dateTime = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'UTC',
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
-  hour12: false,
-})
-
-const dateOnly = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'UTC',
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-})
+import { formatClock, formatDay, isoToMs } from '../i18n/locale'
 
 export function formatDateTime(ms: number): string {
-  return `${dateTime.format(ms).replace(',', ' ·')} UTC`
+  return `${formatDay(ms)} · ${formatClock(ms)} UTC`
 }
 
 export function formatDate(iso: string): string {
-  return dateOnly.format(new Date(`${iso}T00:00:00Z`))
+  return formatDay(isoToMs(iso))
 }
 
 export function formatElapsed(ms: number): string {

@@ -1,5 +1,6 @@
 import { createContext, useContext, useMemo, useReducer, type Dispatch, type ReactNode } from 'react'
 import { CLAIM_BY_ID, NOTICES } from '../data/claims'
+import { displayFigure, sameFigure } from '../i18n/locale'
 import type { ClaimStatus, Stage } from '../types'
 
 export interface UploadedFile {
@@ -20,7 +21,7 @@ export interface DemoState {
   acknowledged: Record<string, number>
   /** claimId → reviewer-entered value */
   overrides: Record<string, string>
-  /** text segment key → edited text */
+  /** text segment key (`lang:blockId.segment`) → edited text. Kept per language. */
   textEdits: Record<string, string>
   editMode: boolean
   reviewStartedAt: number | null
@@ -92,7 +93,7 @@ function reducer(state: DemoState, action: Action): DemoState {
       const original = CLAIM_BY_ID[action.claimId]?.value
       const value = action.value.trim()
       const overrides = { ...state.overrides }
-      if (!value || value === original) delete overrides[action.claimId]
+      if (!value || (original !== undefined && sameFigure(value, original))) delete overrides[action.claimId]
       else overrides[action.claimId] = value
       return { ...state, overrides }
     }
@@ -146,8 +147,17 @@ export function claimStatus(state: DemoState, claimId: string): ClaimStatus {
   return CLAIM_BY_ID[claimId]?.status ?? 'insufficient'
 }
 
+/** The figure as displayed in the active language (reviewer value if one was entered). */
 export function claimValue(state: DemoState, claimId: string): string {
-  return state.overrides[claimId] ?? CLAIM_BY_ID[claimId]?.value ?? '—'
+  const override = state.overrides[claimId]
+  if (override) return displayFigure(override)
+  return sourcedValue(claimId)
+}
+
+/** The sourced figure, formatted for the active language. */
+export function sourcedValue(claimId: string): string {
+  const claim = CLAIM_BY_ID[claimId]
+  return claim ? displayFigure(claim.value, `claims.${claimId}.value`) : '—'
 }
 
 export function reviewProgress(state: DemoState) {

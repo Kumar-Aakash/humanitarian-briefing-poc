@@ -6,12 +6,13 @@ import {
   PenLine,
   type LucideIcon,
 } from 'lucide-react'
+import i18n from '../i18n'
 import type { ClaimStatus, EvidenceRole } from '../types'
 
 export interface StatusMeta {
-  label: string
-  short: string
-  description: string
+  readonly label: string
+  readonly short: string
+  readonly description: string
   icon: LucideIcon
   /** Tailwind classes */
   text: string
@@ -24,9 +25,15 @@ export interface StatusMeta {
 
 export const STATUS_META: Record<ClaimStatus, StatusMeta> = {
   verified: {
-    label: 'Verified in sample dataset',
-    short: 'Verified',
-    description: 'The figure matches its cited source and is consistent with related evidence.',
+    get label() {
+      return i18n.t('status.verified.label')
+    },
+    get short() {
+      return i18n.t('status.verified.short')
+    },
+    get description() {
+      return i18n.t('status.verified.description')
+    },
     icon: CircleCheck,
     text: 'text-ok-700',
     bg: 'bg-ok-50',
@@ -36,9 +43,15 @@ export const STATUS_META: Record<ClaimStatus, StatusMeta> = {
     selected: 'bg-ok-100 ring-ok-500/40',
   },
   conflicting: {
-    label: 'Conflicting sources',
-    short: 'Conflicting',
-    description: 'Credible sources report different values. The briefing shows the range.',
+    get label() {
+      return i18n.t('status.conflicting.label')
+    },
+    get short() {
+      return i18n.t('status.conflicting.short')
+    },
+    get description() {
+      return i18n.t('status.conflicting.description')
+    },
     icon: GitCompareArrows,
     text: 'text-warn-700',
     bg: 'bg-warn-50',
@@ -48,9 +61,15 @@ export const STATUS_META: Record<ClaimStatus, StatusMeta> = {
     selected: 'bg-warn-100 ring-warn-500/40',
   },
   outdated: {
-    label: 'Outdated information',
-    short: 'Outdated',
-    description: 'The most recent available data is old and may not reflect current conditions.',
+    get label() {
+      return i18n.t('status.outdated.label')
+    },
+    get short() {
+      return i18n.t('status.outdated.short')
+    },
+    get description() {
+      return i18n.t('status.outdated.description')
+    },
     icon: Clock3,
     text: 'text-warn-700',
     bg: 'bg-warn-50',
@@ -60,9 +79,15 @@ export const STATUS_META: Record<ClaimStatus, StatusMeta> = {
     selected: 'bg-warn-100 ring-warn-500/40',
   },
   insufficient: {
-    label: 'Insufficient evidence',
-    short: 'Missing',
-    description: 'No source in the dataset reports this figure. No estimate is made.',
+    get label() {
+      return i18n.t('status.insufficient.label')
+    },
+    get short() {
+      return i18n.t('status.insufficient.short')
+    },
+    get description() {
+      return i18n.t('status.insufficient.description')
+    },
     icon: CircleDashed,
     text: 'text-gap-700',
     bg: 'bg-gap-50',
@@ -72,9 +97,15 @@ export const STATUS_META: Record<ClaimStatus, StatusMeta> = {
     selected: 'bg-gap-100 ring-gap-500/40',
   },
   reverify: {
-    label: 'Requires re-verification',
-    short: 'Re-verify',
-    description: 'A reviewer changed this figure. It is no longer backed by the cited evidence.',
+    get label() {
+      return i18n.t('status.reverify.label')
+    },
+    get short() {
+      return i18n.t('status.reverify.short')
+    },
+    get description() {
+      return i18n.t('status.reverify.description')
+    },
     icon: PenLine,
     text: 'text-edit-700',
     bg: 'bg-edit-50',
@@ -85,10 +116,7 @@ export const STATUS_META: Record<ClaimStatus, StatusMeta> = {
   },
 }
 
-export const ROLE_LABEL: Record<EvidenceRole, string> = {
-  primary: 'Primary source',
-  corroborating: 'Corroborating',
-  conflicting: 'Conflicting estimate',
-  context: 'Context',
-  gap: 'Coverage gap',
+/** Label for an evidence record's role, in the active language. */
+export function roleLabel(role: EvidenceRole | 'primaryOutdated'): string {
+  return i18n.t(`roles.${role}`)
 }

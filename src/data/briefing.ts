@@ -284,9 +284,10 @@ export const CLAIM_ORDER: string[] = (() => {
   return order
 })()
 
+/** Event dates are ISO (yyyy-mm-dd) and formatted for the active locale. */
 export const TIMELINE = [
-  { date: '13 Dec', text: 'PAGASA raises tropical cyclone wind signals for Eastern Visayas and Bicol' },
-  { date: '14 Dec', text: 'Landfall over Eastern Samar; system crosses Bicol overnight' },
-  { date: '15 Dec', text: 'Flooding in Central Luzon; NDRRMC, DSWD DROMIC and ACAPS reports published; member alert issued' },
-  { date: '16 Dec', text: 'UN OCHA situation update, UNICEF assessment and IOM snapshot published; briefing note prepared' },
+  { date: '2026-12-13', text: 'PAGASA raises tropical cyclone wind signals for Eastern Visayas and Bicol' },
+  { date: '2026-12-14', text: 'Landfall over Eastern Samar; system crosses Bicol overnight' },
+  { date: '2026-12-15', text: 'Flooding in Central Luzon; NDRRMC, DSWD DROMIC and ACAPS reports published; member alert issued' },
+  { date: '2026-12-16', text: 'UN OCHA situation update, UNICEF assessment and IOM snapshot published; briefing note prepared' },
 ]

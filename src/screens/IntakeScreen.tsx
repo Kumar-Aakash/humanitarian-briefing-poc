@@ -12,31 +12,27 @@ import {
   X,
 } from 'lucide-react'
 import { useRef, useState, type DragEvent, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ALERT, SCENARIO } from '../data/scenario'
+import { SOURCE_BY_ID } from '../data/sources'
+import { displayFigure } from '../i18n/locale'
+import { sourceText } from '../i18n/sourceText'
 import { formatDateTime } from '../lib/format'
 import { useDemo } from '../state/demo'
 import { Button, Eyebrow } from '../components/ui'
 
 const PRINCIPLES = [
-  {
-    icon: ScanSearch,
-    title: 'AI researches and drafts',
-    text: 'Evidence is gathered from trusted humanitarian sources and compiled into a structured briefing note within two hours.',
-  },
-  {
-    icon: Layers,
-    title: 'Every figure is traceable',
-    text: 'The Glass Box shows the source, date and excerpt behind each number — including where sources conflict or data is missing.',
-  },
-  {
-    icon: UserCheck,
-    title: 'People stay in control',
-    text: 'A reviewer edits, acknowledges uncertainties and approves in around 15 minutes. The AI never makes funding decisions.',
-  },
+  { id: 'research', icon: ScanSearch },
+  { id: 'trace', icon: Layers },
+  { id: 'control', icon: UserCheck },
 ]
+
+/** File names of the sample alert in each language; neither triggers the "PDF analysis" note. */
+const SAMPLE_FILE_NAMES = ['Sample_Crisis_Alert_Philippines_Typhoon.pdf', 'Exemple_Alerte_Crise_Philippines_Typhon.pdf']
 
 export function IntakeScreen() {
   const { state } = useDemo()
+  const { t } = useTranslation()
   return (
     <div className="scroll-thin h-full overflow-y-auto">
       <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-10 px-6 py-8 lg:grid-cols-12 lg:gap-14 lg:px-10 xl:py-12">
@@ -46,18 +42,17 @@ export function IntakeScreen() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Eyebrow className="text-accent-600">Concept demonstration · Start Fund briefing preparation</Eyebrow>
+          <Eyebrow className="text-accent-600">{t('intake.eyebrow')}</Eyebrow>
           <h1 className="mt-4 font-serif text-[40px] leading-[1.08] font-semibold tracking-[-0.015em] text-ink-950 xl:text-[48px]">
-            From Crisis Alert to Actionable Evidence
+            {t('intake.title')}
           </h1>
           <p className="mt-5 max-w-[30rem] text-[17px] leading-relaxed text-ink-600">
-            Transform humanitarian crisis alerts into transparent, evidence-based briefing notes for faster,
-            informed decision-making.
+            {t('intake.lead')}
           </p>
 
           <ol className="mt-8 space-y-5">
             {PRINCIPLES.map((p, i) => (
-              <li key={p.title} className="flex gap-4">
+              <li key={p.id} className="flex gap-4">
                 <div className="relative flex flex-col items-center">
                   <span className="flex size-9 items-center justify-center rounded-lg border border-line bg-white text-accent-600 shadow-card">
                     <p.icon className="size-[18px]" strokeWidth={1.75} />
@@ -65,8 +60,8 @@ export function IntakeScreen() {
                   {i < PRINCIPLES.length - 1 && <span className="mt-2 w-px flex-1 bg-line" />}
                 </div>
                 <div className="pb-1">
-                  <div className="text-[15px] font-semibold text-ink-900">{p.title}</div>
-                  <p className="mt-1 max-w-[27rem] text-sm leading-relaxed text-ink-600">{p.text}</p>
+                  <div className="text-[15px] font-semibold text-ink-900">{t(`intake.principles.${p.id}.title`)}</div>
+                  <p className="mt-1 max-w-[27rem] text-sm leading-relaxed text-ink-600">{t(`intake.principles.${p.id}.text`)}</p>
                 </div>
               </li>
             ))}
@@ -74,10 +69,7 @@ export function IntakeScreen() {
 
           <div className="mt-8 flex max-w-[30rem] items-start gap-2.5 rounded-lg border border-line bg-white/60 px-3.5 py-3 text-[12.5px] leading-relaxed text-ink-500">
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-ink-400" />
-            <span>
-              Proof of concept prepared for Start Network. Not an official or endorsed Start Network product. All
-              reports, organisations' documents and figures shown are fictional and illustrative.
-            </span>
+            <span>{t('intake.disclaimer')}</span>
           </div>
         </motion.section>
 
@@ -88,15 +80,13 @@ export function IntakeScreen() {
           transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="overflow-hidden rounded-xl border border-line bg-white shadow-raised">
-            <div className="flex items-center justify-between border-b border-line-soft px-6 py-4">
+            <div className="flex items-center justify-between gap-4 border-b border-line-soft px-6 py-4">
               <div>
-                <h2 className="text-[15px] font-semibold text-ink-900">Submit a crisis alert</h2>
-                <p className="mt-0.5 text-[13px] text-ink-500">
-                  Upload the member agency's alert to begin evidence research.
-                </p>
+                <h2 className="text-[15px] font-semibold text-ink-900">{t('intake.submitTitle')}</h2>
+                <p className="mt-0.5 text-[13px] text-ink-500">{t('intake.submitSub')}</p>
               </div>
-              <span className="rounded-full bg-ink-50 px-2.5 py-1 text-[11px] font-medium text-ink-500">
-                Step 1 of 3
+              <span className="shrink-0 rounded-full bg-ink-50 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-ink-500">
+                {t('intake.stepOf')}
               </span>
             </div>
             <AnimatePresence mode="wait" initial={false}>
@@ -131,15 +121,16 @@ export function IntakeScreen() {
 
 function UploadOptions() {
   const { dispatch } = useDemo()
+  const { t } = useTranslation()
   const inputRef = useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<'errorPdf' | null>(null)
 
   const accept = (file: File | undefined) => {
     if (!file) return
     const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
     if (!isPdf) {
-      setError('Please choose a PDF document.')
+      setError('errorPdf')
       return
     }
     setError(null)
@@ -168,10 +159,10 @@ function UploadOptions() {
         <span className="flex size-11 items-center justify-center rounded-full border border-line bg-white text-ink-500 shadow-card">
           <FileUp className="size-5" strokeWidth={1.75} />
         </span>
-        <div className="mt-4 text-[15px] font-medium text-ink-900">Drag and drop the crisis alert PDF</div>
-        <div className="mt-1 text-[13px] text-ink-500">PDF only · up to 20 MB</div>
+        <div className="mt-4 text-[15px] font-medium text-ink-900">{t('intake.dropTitle')}</div>
+        <div className="mt-1 text-[13px] text-ink-500">{t('intake.dropSub')}</div>
         <Button className="mt-4" size="sm" onClick={() => inputRef.current?.click()}>
-          Browse files
+          {t('intake.browse')}
         </Button>
         <input
           ref={inputRef}
@@ -179,19 +170,19 @@ function UploadOptions() {
           accept="application/pdf,.pdf"
           className="sr-only"
           tabIndex={-1}
-          aria-label="Choose a crisis alert PDF"
+          aria-label={t('intake.chooseAria')}
           onChange={(e) => accept(e.target.files?.[0])}
         />
         {error && (
           <p role="alert" className="mt-3 text-[13px] font-medium text-warn-700">
-            {error}
+            {t(`intake.${error}`)}
           </p>
         )}
       </div>
 
       <div className="my-5 flex items-center gap-3 text-[11px] font-medium tracking-wider text-ink-400 uppercase">
         <span className="h-px flex-1 bg-line" />
-        or use the prepared scenario
+        {t('intake.or')}
         <span className="h-px flex-1 bg-line" />
       </div>
 
@@ -200,13 +191,13 @@ function UploadOptions() {
           <FileText className="size-5" strokeWidth={1.75} />
         </span>
         <div className="min-w-0 flex-1">
-          <div className="text-[15px] font-semibold text-ink-900">Philippines severe typhoon — sample alert</div>
+          <div className="text-[15px] font-semibold text-ink-900">{t('intake.sampleTitle')}</div>
           <div className="mt-0.5 text-[13px] text-ink-600">
-            Eastern Visayas, Bicol and Central Luzon · Illustrative demonstration data
+            {t('intake.sampleSub')}
           </div>
         </div>
         <Button variant="success" onClick={() => dispatch({ type: 'loadSample' })}>
-          Try Sample Crisis Alert
+          {t('intake.trySample')}
           <ArrowRight className="size-4" />
         </Button>
       </div>
@@ -216,21 +207,24 @@ function UploadOptions() {
 
 function AlertSummary() {
   const { state, dispatch } = useDemo()
+  const { t } = useTranslation()
   const file = state.uploadedFile
   const fileName = file?.name ?? ALERT.fileName
-  const fileSize = file ? `${Math.max(1, Math.round(file.size / 1024))} KB` : ALERT.fileSize
+  const fileSize = file
+    ? t('intake.fileSize', { size: Math.max(1, Math.round(file.size / 1024)) })
+    : ALERT.fileSize
 
   const fields: { label: string; value: ReactNode }[] = [
     {
-      label: 'Crisis type',
+      label: t('intake.fields.crisisType'),
       value: (
         <span>
-          {ALERT.crisisType} <span className="text-ink-500">· {ALERT.secondaryHazards.toLowerCase()}</span>
+          {ALERT.crisisType} <span className="text-ink-500">· {ALERT.secondaryHazards.toLocaleLowerCase()}</span>
         </span>
       ),
     },
     {
-      label: 'Country',
+      label: t('intake.fields.country'),
       value: (
         <span className="inline-flex items-center gap-2">
           <PhFlag />
@@ -240,7 +234,7 @@ function AlertSummary() {
       ),
     },
     {
-      label: 'Severity',
+      label: t('intake.fields.severity'),
       value: (
         <span className="inline-flex items-center gap-1.5 rounded border border-warn-200 bg-warn-50 px-1.5 py-0.5 text-[12.5px] font-semibold text-warn-700">
           {ALERT.severity}
@@ -248,7 +242,7 @@ function AlertSummary() {
       ),
     },
     {
-      label: 'Affected regions',
+      label: t('intake.fields.regions'),
       value: (
         <div className="flex flex-wrap gap-1.5">
           {ALERT.regions.map((r) => (
@@ -260,18 +254,18 @@ function AlertSummary() {
       ),
     },
     {
-      label: 'Estimated affected',
+      label: t('intake.fields.affected'),
       value: (
         <span>
-          <span className="text-[17px] font-semibold tabular text-ink-950">{ALERT.affected}</span>{' '}
-          <span className="text-ink-500">people · </span>
-          <span className="font-semibold tabular text-ink-900">{ALERT.displaced}</span>{' '}
-          <span className="text-ink-500">displaced (as stated in alert)</span>
+          <span className="text-[17px] font-semibold tabular text-ink-950">{displayFigure(ALERT.affected)}</span>{' '}
+          <span className="text-ink-500">{t('intake.people')} · </span>
+          <span className="font-semibold tabular text-ink-900">{displayFigure(ALERT.displaced)}</span>{' '}
+          <span className="text-ink-500">{t('intake.displacedStated')}</span>
         </span>
       ),
     },
     {
-      label: 'Immediate needs',
+      label: t('intake.fields.needs'),
       value: (
         <div className="flex flex-wrap gap-1.5">
           {ALERT.needs.map((n) => (
@@ -283,7 +277,7 @@ function AlertSummary() {
       ),
     },
     {
-      label: 'Submitted by',
+      label: t('intake.fields.submittedBy'),
       value: (
         <span>
           {ALERT.submittedBy} <span className="text-ink-400">({ALERT.submittedByNote})</span>
@@ -291,10 +285,10 @@ function AlertSummary() {
       ),
     },
     {
-      label: 'Alert date',
+      label: t('intake.fields.alertDate'),
       value: (
         <span className="tabular">
-          {ALERT.alertDate} <span className="text-ink-400">· received {formatDateTime(SCENARIO.alertReceived)}</span>
+          {ALERT.alertDate} <span className="text-ink-400">· {t('intake.received', { time: formatDateTime(SCENARIO.alertReceived) })}</span>
         </span>
       ),
     },
@@ -312,7 +306,7 @@ function AlertSummary() {
             <span className="tabular">{fileSize}</span>
             <span aria-hidden>·</span>
             <span className="inline-flex items-center gap-1 text-ok-600">
-              <CircleCheck className="size-3.5" /> Key information extracted
+              <CircleCheck className="size-3.5" /> {t('intake.extractedOk')}
             </span>
           </div>
         </div>
@@ -320,17 +314,16 @@ function AlertSummary() {
           type="button"
           onClick={() => dispatch({ type: 'clearAlert' })}
           className="rounded-md p-1.5 text-ink-400 hover:bg-ink-50 hover:text-ink-700"
-          aria-label="Remove alert"
+          aria-label={t('intake.removeAlert')}
         >
           <X className="size-4" />
         </button>
       </div>
 
-      {file && file.name !== ALERT.fileName && (
+      {file && !SAMPLE_FILE_NAMES.includes(file.name) && (
         <div className="mt-3 flex items-start gap-2 rounded-lg border border-gap-200 bg-gap-50 px-3 py-2.5 text-[12.5px] leading-relaxed text-gap-700">
           <Info className="mt-0.5 size-4 shrink-0" />
-          PDF analysis is not active in this demonstration. The details below come from the preconfigured sample
-          alert.
+          {t('intake.pdfNotActive')}
         </div>
       )}
 
@@ -339,22 +332,22 @@ function AlertSummary() {
           type="button"
           onClick={() => dispatch({ type: 'openSource', evidenceId: 'PH-017' })}
           className="group relative hidden self-start sm:block"
-          aria-label="Preview the crisis alert document"
+          aria-label={t('intake.previewAria')}
         >
           <AlertThumbnail />
           <span className="absolute inset-x-0 bottom-2 mx-auto w-fit rounded-full bg-ink-900/85 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-            Preview document
+            {t('intake.previewDoc')}
           </span>
         </button>
 
         <div>
           <div className="mb-3 flex items-center justify-between">
-            <Eyebrow>Extracted alert information</Eyebrow>
-            <span className="text-[11px] text-ink-400">Sample data · illustrative</span>
+            <Eyebrow>{t('intake.extracted')}</Eyebrow>
+            <span className="shrink-0 text-[11px] text-ink-400">{t('intake.sampleTag')}</span>
           </div>
           <dl className="divide-y divide-line-soft border-y border-line-soft">
             {fields.map((f) => (
-              <div key={f.label} className="grid grid-cols-[132px_1fr] items-baseline gap-3 py-2.5 text-[13.5px]">
+              <div key={f.label} className="grid grid-cols-[150px_1fr] items-baseline gap-3 py-2.5 text-[13.5px]">
                 <dt className="text-ink-500">{f.label}</dt>
                 <dd className="text-ink-900">{f.value}</dd>
               </div>
@@ -366,10 +359,10 @@ function AlertSummary() {
 
       <div className="mt-6 flex flex-col items-stretch gap-3 border-t border-line-soft pt-5 sm:flex-row sm:items-center">
         <div className="flex-1 text-[12.5px] leading-relaxed text-ink-500">
-          Research is simulated with a fixed sample dataset (about 6 seconds). No live data sources are contacted.
+          {t('intake.researchNote')}
         </div>
         <Button variant="primary" size="lg" onClick={() => dispatch({ type: 'startResearch' })} autoFocus>
-          Generate Briefing Note
+          {t('intake.generate')}
           <ArrowRight className="size-4" />
         </Button>
       </div>
@@ -378,14 +371,16 @@ function AlertSummary() {
 }
 
 function AlertThumbnail() {
+  const { t } = useTranslation()
+  const title = sourceText(SOURCE_BY_ID['S-ALERT']).title
   return (
     <div className="aspect-[1/1.414] w-full overflow-hidden rounded-[4px] border border-line bg-white p-3 shadow-paper transition-transform group-hover:-translate-y-0.5">
       <div className="flex items-center justify-between">
         <div className="h-1.5 w-10 rounded-sm bg-accent-500" />
-        <div className="text-[5px] font-semibold text-ink-400">DEMO</div>
+        <div className="text-[5px] font-semibold text-ink-400">{t('intake.thumb.demo')}</div>
       </div>
       <div className="mt-3 text-[7.5px] leading-tight font-semibold text-ink-900">
-        Philippines Severe Typhoon Emergency — Crisis Alert
+        {title}
       </div>
       <div className="mt-2 space-y-[3px]">
         {[92, 84, 96, 70].map((w, i) => (
@@ -393,7 +388,7 @@ function AlertThumbnail() {
         ))}
       </div>
       <div className="mt-3 grid grid-cols-2 gap-1">
-        {['Type', 'Country · PH', 'Affected', 'Needs'].map((l) => (
+        {(['type', 'country', 'affected', 'needs'] as const).map((k) => t(`intake.thumb.${k}`)).map((l) => (
           <div key={l} className="rounded-sm border border-line-soft p-1">
             <div className="text-[4.5px] text-ink-400 uppercase">{l}</div>
             <div className="mt-0.5 h-[3px] w-3/4 rounded-sm bg-ink-200" />

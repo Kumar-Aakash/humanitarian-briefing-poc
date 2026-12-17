@@ -16,15 +16,18 @@ import {
   X,
 } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
 import { CLAIM_BY_ID, CLAIMS, NOTICE_BY_ID } from '../../data/claims'
 import { CLAIM_ORDER, KPI_CLAIMS, SECTIONS, TABLE_CLAIM_IDS } from '../../data/briefing'
 import { EVIDENCE_BY_ID } from '../../data/evidence'
 import { SCENARIO } from '../../data/scenario'
 import { SOURCE_BY_ID } from '../../data/sources'
+import { figureNumber, formatNumber, sameFigure } from '../../i18n/locale'
+import { excerptText, reportedFigure, sourceText } from '../../i18n/sourceText'
 import { formatDate, splitExcerpt } from '../../lib/format'
 import { formatScenarioTime } from '../../lib/time'
-import { ROLE_LABEL, STATUS_META } from '../../lib/status'
-import { claimStatus, claimValue, useDemo } from '../../state/demo'
+import { roleLabel, STATUS_META } from '../../lib/status'
+import { claimStatus, claimValue, sourcedValue, useDemo } from '../../state/demo'
 import type { Claim, ClaimStatus, EvidenceLink } from '../../types'
 import { Eyebrow, StatusBadge } from '../ui'
 import { focusClaim } from './focus'
@@ -55,6 +58,7 @@ export function EvidencePanel() {
 
 function PanelHeader({ claim }: { claim: Claim | null }) {
   const { dispatch } = useDemo()
+  const { t } = useTranslation()
   const idx = claim ? CLAIM_ORDER.indexOf(claim.id) : -1
   const go = (d: number) => {
     const next = CLAIM_ORDER[(idx + d + CLAIM_ORDER.length) % CLAIM_ORDER.length]
@@ -63,20 +67,20 @@ function PanelHeader({ claim }: { claim: Claim | null }) {
   return (
     <div className="flex h-12 shrink-0 items-center gap-2 border-b border-line px-4">
       <Layers className="size-4 text-accent-600" />
-      <div className="text-[13px] font-semibold text-ink-900">Glass Box</div>
-      <div className="text-[12px] text-ink-400">· Evidence</div>
+      <div className="shrink-0 text-[13px] font-semibold text-ink-900">{t('evidence.glassBox')}</div>
+      <div className="truncate text-[12px] text-ink-400">{t('evidence.evidence')}</div>
       {claim && (
         <div className="ml-auto flex items-center gap-1">
-          <span className="mr-1 text-[11.5px] tabular text-ink-500">
-            Figure {idx + 1} of {CLAIM_ORDER.length}
+          <span className="mr-1 text-[11.5px] whitespace-nowrap tabular text-ink-500">
+            {t('evidence.figureOf', { n: idx + 1, total: CLAIM_ORDER.length })}
           </span>
-          <IconButton label="Previous figure" onClick={() => go(-1)}>
+          <IconButton label={t('evidence.previous')} onClick={() => go(-1)}>
             <ChevronLeft className="size-4" />
           </IconButton>
-          <IconButton label="Next figure" onClick={() => go(1)}>
+          <IconButton label={t('evidence.next')} onClick={() => go(1)}>
             <ChevronRight className="size-4" />
           </IconButton>
-          <IconButton label="Close evidence" onClick={() => dispatch({ type: 'selectClaim', id: null })}>
+          <IconButton label={t('evidence.closePanel')} onClick={() => dispatch({ type: 'selectClaim', id: null })}>
             <X className="size-4" />
           </IconButton>
         </div>
@@ -92,7 +96,7 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="flex size-7 items-center justify-center rounded-md text-ink-500 hover:bg-ink-100 hover:text-ink-900"
+      className="flex size-7 shrink-0 items-center justify-center rounded-md text-ink-500 hover:bg-ink-100 hover:text-ink-900"
     >
       {children}
     </button>
@@ -103,6 +107,7 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
 
 function EmptyState() {
   const { state, dispatch } = useDemo()
+  const { t } = useTranslation()
   const counts = CLAIMS.reduce<Record<ClaimStatus, number>>(
     (acc, c) => {
       acc[claimStatus(state, c.id)]++
@@ -120,37 +125,36 @@ function EmptyState() {
         <span className="flex size-10 items-center justify-center rounded-lg bg-white text-accent-600 shadow-card">
           <ScanSearch className="size-5" strokeWidth={1.75} />
         </span>
-        <h2 className="mt-4 text-[16px] font-semibold text-ink-950">See where every number comes from</h2>
+        <h2 className="mt-4 text-[16px] font-semibold text-ink-950">{t('evidence.emptyTitle')}</h2>
         <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-600">
-          Select any underlined figure in the briefing to trace it to its source document, publication date and the
-          exact supporting excerpt.
+          {t('evidence.emptyText')}
         </p>
         <div className="mt-4 rounded-md border border-line-soft bg-white px-3 py-2.5 font-serif text-[15px] text-ink-700">
-          …and{' '}
+          {t('evidence.sampleBefore')}{' '}
           <span className="font-sans text-[14px] font-semibold text-ink-950 underline decoration-ok-500/60 decoration-[1.5px] underline-offset-4">
             320<sup className="ml-px font-mono text-[9.5px] text-ink-400 no-underline">4</sup>
           </span>{' '}
-          evacuation centres…
+          {t('evidence.sampleAfter')}
           <div className="mt-1 font-sans text-[11.5px] text-ink-500">
-            Underline colour and icon show evidence status · superscript is the citation number
+            {t('evidence.legend')}
           </div>
         </div>
         {firstFlagged && (
           <button
             type="button"
             onClick={() => focusClaim(dispatch, firstFlagged)}
-            className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-md bg-ink-900 px-3 text-[13px] font-medium text-white hover:bg-ink-800"
+            className="mt-4 inline-flex min-h-8 items-center gap-1.5 rounded-md bg-ink-900 px-3 py-1.5 text-left text-[13px] leading-snug font-medium text-white hover:bg-ink-800"
           >
-            Start with the first flagged figure
-            <ChevronRight className="size-3.5" />
+            {t('evidence.startFlagged')}
+            <ChevronRight className="size-3.5 shrink-0" />
           </button>
         )}
       </div>
 
       <div className="mt-6">
         <div className="flex items-baseline justify-between">
-          <Eyebrow>Evidence status</Eyebrow>
-          <span className="text-[11.5px] text-ink-500">{CLAIMS.length} figures · all linked</span>
+          <Eyebrow>{t('evidence.statusTitle')}</Eyebrow>
+          <span className="text-[11.5px] text-ink-500">{t('evidence.allLinked', { count: CLAIMS.length })}</span>
         </div>
         <ul className="mt-2.5 divide-y divide-line-soft rounded-lg border border-line">
           {order
@@ -182,8 +186,7 @@ function EmptyState() {
         </ul>
         <p className="mt-3 flex gap-2 text-[11.5px] leading-relaxed text-ink-500">
           <Info className="mt-px size-3.5 shrink-0" />
-          Status describes the quality of available evidence, not a model confidence score. All evidence comes from a
-          fictional sample dataset.
+          {t('evidence.statusNote')}
         </p>
       </div>
     </div>
@@ -194,6 +197,7 @@ function EmptyState() {
 
 function ClaimDetail({ claim }: { claim: Claim }) {
   const { state } = useDemo()
+  const { t } = useTranslation()
   const status = claimStatus(state, claim.id)
   const value = claimValue(state, claim.id)
   const modified = status === 'reverify'
@@ -222,7 +226,7 @@ function ClaimDetail({ claim }: { claim: Claim }) {
           </span>
         </div>
         {sections.length > 0 && (
-          <div className="mt-3 text-[11.5px] text-ink-400">Cited in: {sections.join(' · ')}</div>
+          <div className="mt-3 text-[11.5px] text-ink-400">{t('evidence.citedIn', { sections: sections.join(' · ') })}</div>
         )}
       </div>
 
@@ -231,7 +235,7 @@ function ClaimDetail({ claim }: { claim: Claim }) {
 
         {/* Assessment */}
         <div>
-          <Eyebrow>How the briefing treats this evidence</Eyebrow>
+          <Eyebrow>{t('evidence.treatment')}</Eyebrow>
           <p className="mt-2 text-[13.5px] leading-relaxed text-ink-700">{claim.assessment}</p>
         </div>
 
@@ -247,16 +251,18 @@ function ClaimDetail({ claim }: { claim: Claim }) {
   )
 }
 
+/** The first number in an English-formatted figure or highlight ("Eastern Visayas 65,000" → 65000). */
 function parseNumber(s: string): number | null {
-  const m = s.replace(/,/g, '').match(/\d+(\.\d+)?/)
-  return m ? Number(m[0]) : null
+  const m = s.match(/\d{1,3}(?:,\d{3})+|\d+/)
+  return m ? figureNumber(m[0].replace(/,/g, '')) : null
 }
 
 function ConflictCompare({ links, note }: { links: EvidenceLink[]; note?: string }) {
+  const { t } = useTranslation()
   const rows = links.map((l) => {
     const rec = EVIDENCE_BY_ID[l.id]
     const label = l.highlight ?? rec.value
-    return { link: l, rec, src: SOURCE_BY_ID[rec.sourceId], n: parseNumber(label) ?? 0 }
+    return { link: l, rec, src: sourceText(SOURCE_BY_ID[rec.sourceId]), published: SOURCE_BY_ID[rec.sourceId].published, n: parseNumber(label) ?? 0 }
   })
   const max = Math.max(...rows.map((r) => r.n))
   const min = Math.min(...rows.map((r) => r.n))
@@ -264,9 +270,9 @@ function ConflictCompare({ links, note }: { links: EvidenceLink[]; note?: string
   return (
     <div className="rounded-lg border border-warn-200 bg-warn-50/60 p-4">
       <div className="flex items-center justify-between">
-        <Eyebrow className="text-warn-700">Sources disagree</Eyebrow>
+        <Eyebrow className="text-warn-700">{t('evidence.disagree')}</Eyebrow>
         <span className="text-[11.5px] font-medium text-warn-700 tabular">
-          Difference {diff.toLocaleString('en-GB')} ({Math.round((diff / min) * 100)}%)
+          {t('evidence.difference', { diff: formatNumber(diff), pct: formatNumber(Math.round((diff / min) * 100)) })}
         </span>
       </div>
       <div className="mt-3 space-y-2.5">
@@ -274,9 +280,9 @@ function ConflictCompare({ links, note }: { links: EvidenceLink[]; note?: string
           <div key={r.rec.id}>
             <div className="flex items-baseline justify-between text-[12.5px]">
               <span className="font-medium text-ink-800">
-                {r.src.orgShort} <span className="font-normal text-ink-500">· {formatDate(r.src.published)}</span>
+                {r.src.orgShort} <span className="font-normal text-ink-500">· {formatDate(r.published)}</span>
               </span>
-              <span className="font-semibold tabular text-ink-950">{r.n.toLocaleString('en-GB')}</span>
+              <span className="font-semibold tabular text-ink-950">{formatNumber(r.n)}</span>
             </div>
             <div className="mt-1 h-2 overflow-hidden rounded-full bg-white">
               <motion.div
@@ -290,26 +296,31 @@ function ConflictCompare({ links, note }: { links: EvidenceLink[]; note?: string
         ))}
       </div>
       <p className="mt-3 text-[12px] leading-relaxed text-warn-700">
-        {note ??
-          `The briefing reports the range ${min.toLocaleString('en-GB')}–${max.toLocaleString('en-GB')} and does not average or pick between sources.`}
+        {note ?? t('evidence.rangeNote', { min: formatNumber(min), max: formatNumber(max) })}
       </p>
     </div>
   )
 }
 
 function DataAge({ claim }: { claim: Claim }) {
+  const { t } = useTranslation()
   const rec = EVIDENCE_BY_ID[claim.evidence[0].id]
   const src = SOURCE_BY_ID[rec.sourceId]
   const days = Math.round(
     (Date.parse(`${SCENARIO.alertIssued}T00:00:00Z`) - Date.parse(`${src.published}T00:00:00Z`)) / 86_400_000,
   )
-  const age = days >= 730 ? `${Math.round(days / 365)} years` : days >= 60 ? `${Math.round(days / 30.4)} months` : `${days} days`
+  const age =
+    days >= 730
+      ? t('evidence.years', { count: Math.round(days / 365) })
+      : days >= 60
+        ? t('evidence.months', { count: Math.round(days / 30.4) })
+        : t('evidence.days', { count: days })
   return (
     <div className="rounded-lg border border-warn-200 bg-warn-50/60 p-4">
-      <Eyebrow className="text-warn-700">Data age</Eyebrow>
-      <div className="mt-2 flex items-baseline gap-2">
+      <Eyebrow className="text-warn-700">{t('evidence.dataAge')}</Eyebrow>
+      <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
         <span className="text-[22px] font-semibold tabular text-ink-950">{age}</span>
-        <span className="text-[12.5px] text-ink-600">before the crisis alert</span>
+        <span className="text-[12.5px] text-ink-600">{t('evidence.beforeAlert')}</span>
       </div>
       <div className="mt-3 flex items-center gap-2 text-[11px] text-ink-500 tabular">
         <span>{formatDate(src.published)}</span>
@@ -321,20 +332,19 @@ function DataAge({ claim }: { claim: Claim }) {
         <span>{formatDate(SCENARIO.alertIssued)}</span>
       </div>
       <p className="mt-3 text-[12px] leading-relaxed text-warn-700">
-        Published before the typhoon, so it may not reflect post-disaster conditions. Shown with its date so the panel
-        does not mistake it for a current assessment.
+        {t('evidence.dataAgeNote')}
       </p>
     </div>
   )
 }
 
 function MissingBox() {
+  const { t } = useTranslation()
   return (
     <div className="rounded-lg border border-dashed border-gap-200 bg-gap-50 p-4">
-      <Eyebrow className="text-gap-700">No figure available</Eyebrow>
+      <Eyebrow className="text-gap-700">{t('evidence.noFigure')}</Eyebrow>
       <p className="mt-2 text-[12.5px] leading-relaxed text-gap-700">
-        No source in the dataset reports this figure. Rather than estimating or extrapolating from other areas,
-        the briefing states the gap explicitly. The records below show why the data is missing.
+        {t('evidence.missingNote')}
       </p>
     </div>
   )
@@ -342,13 +352,14 @@ function MissingBox() {
 
 function NoticeAck({ noticeId }: { noticeId: string }) {
   const { state, dispatch } = useDemo()
+  const { t } = useTranslation()
   const n = NOTICE_BY_ID[noticeId]
   const ack = state.acknowledged[noticeId]
   return (
     <div className="rounded-lg border border-line bg-white p-4 shadow-card">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <Eyebrow>Uncertainty notice</Eyebrow>
+          <Eyebrow>{t('evidence.uncertainty')}</Eyebrow>
           <div className="mt-1.5 text-[13.5px] font-semibold text-ink-900">{n.title}</div>
         </div>
       </div>
@@ -359,7 +370,7 @@ function NoticeAck({ noticeId }: { noticeId: string }) {
             <span className="flex size-4 items-center justify-center rounded-full bg-accent-500 text-white">
               <Check className="size-2.5" strokeWidth={3.5} />
             </span>
-            Acknowledged · {formatScenarioTime(state, ack, true)} · retained in briefing
+            {t('evidence.ackRetained', { time: formatScenarioTime(state, ack, true) })}
           </span>
         ) : (
           <button
@@ -369,7 +380,7 @@ function NoticeAck({ noticeId }: { noticeId: string }) {
             className="inline-flex h-8 items-center gap-1.5 rounded-md bg-ink-900 px-3 text-[12.5px] font-medium text-white hover:bg-ink-800"
           >
             <Check className="size-3.5" />
-            Acknowledge uncertainty
+            {t('notice.acknowledge')}
           </button>
         )}
       </div>
@@ -378,12 +389,13 @@ function NoticeAck({ noticeId }: { noticeId: string }) {
 }
 
 function EvidenceTrail({ claim }: { claim: Claim }) {
+  const { t } = useTranslation()
   return (
     <div>
       <div className="flex items-baseline justify-between">
-        <Eyebrow>Evidence trail</Eyebrow>
+        <Eyebrow>{t('evidence.trail')}</Eyebrow>
         <span className="text-[11.5px] text-ink-500">
-          {claim.evidence.length} record{claim.evidence.length > 1 ? 's' : ''}
+          {t('evidence.records', { count: claim.evidence.length })}
         </span>
       </div>
       <div className="relative mt-3">
@@ -422,56 +434,80 @@ const ROLE_TONE: Record<EvidenceLink['role'], string> = {
 
 function EvidenceCard({ link, claimStatus: cs }: { link: EvidenceLink; claimStatus: Claim['status'] }) {
   const { dispatch } = useDemo()
+  const { t } = useTranslation()
   const rec = EVIDENCE_BY_ID[link.id]
   const src = SOURCE_BY_ID[rec.sourceId]
-  const roleLabel = cs === 'outdated' && link.role === 'primary' ? 'Primary source · outdated' : ROLE_LABEL[link.role]
+  const text = sourceText(src)
+  const quote = excerptText(rec, src.id, link.highlight)
+  const roleText = cs === 'outdated' && link.role === 'primary' ? roleLabel('primaryOutdated') : roleLabel(link.role)
   return (
     <article className="rounded-lg border border-line bg-white shadow-card">
       <div className="flex items-center justify-between gap-2 border-b border-line-soft px-3.5 py-2">
         <span className={`rounded border px-1.5 py-px text-[10.5px] font-semibold ${ROLE_TONE[link.role]}`}>
-          {roleLabel}
+          {roleText}
         </span>
         <span className="font-mono text-[11px] text-ink-500">{rec.id}</span>
       </div>
       <div className="px-3.5 py-3">
         <div className="flex items-start gap-2.5">
-          <span className="mt-0.5 rounded bg-ink-900 px-1.5 py-0.5 text-[10px] font-semibold text-white">
-            {src.orgShort}
+          <span className="mt-0.5 shrink-0 rounded bg-ink-900 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+            {text.orgShort}
           </span>
           <div className="min-w-0">
-            <div className="text-[13px] leading-snug font-semibold text-ink-900">{src.title}</div>
+            <div className="text-[13px] leading-snug font-semibold text-ink-900" lang={text.titleTranslation ? 'en' : undefined}>
+              {text.title}
+            </div>
+            {text.titleTranslation && (
+              <div className="mt-0.5 text-[12px] leading-snug text-ink-500 italic">
+                <span className="sr-only">
+                  {t('evidence.translatedTitle')}
+                  {t('approve.labelSep')}
+                </span>
+                {text.titleTranslation}
+              </div>
+            )}
             <div className="mt-0.5 flex items-center gap-1 text-[11.5px] text-ink-500">
               <Building2 className="size-3 shrink-0" />
-              <span className="truncate">{src.org}</span>
+              <span className="truncate">{text.org}</span>
             </div>
           </div>
         </div>
 
-        <blockquote className="mt-3 border-l-2 border-accent-300 pl-3 font-serif text-[14px] leading-relaxed text-ink-700">
-          “
-          {splitExcerpt(rec.excerpt, link.highlight).map((p, i) =>
-            p.mark ? (
-              <mark key={i} className="rounded-sm bg-accent-100 px-0.5 font-semibold text-ink-950">
-                {p.text}
-              </mark>
-            ) : (
-              <span key={i}>{p.text}</span>
-            ),
-          )}
-          ”
+        {quote.translation && (
+          <div className="mt-3 text-[10.5px] font-semibold tracking-wide text-ink-400 uppercase">
+            {t('evidence.originalExcerpt')}
+          </div>
+        )}
+        <blockquote
+          className={`${quote.translation ? 'mt-1.5' : 'mt-3'} border-l-2 border-accent-300 pl-3 font-serif text-[14px] leading-relaxed text-ink-700`}
+          lang={quote.translation ? 'en' : undefined}
+        >
+          <Excerpt excerpt={quote.excerpt} highlight={quote.highlight} original={!!quote.translation} />
         </blockquote>
 
+        {quote.translation && (
+          <div className="mt-3 rounded-md border border-dashed border-ink-200 bg-ink-50/60 px-3 py-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-[10.5px] font-semibold tracking-wide text-ink-500 uppercase">
+              <span>{t('evidence.translation')}</span>
+            </div>
+            <p className="mt-1 font-serif text-[13px] leading-relaxed text-ink-600">
+              <Excerpt excerpt={quote.translation.excerpt} highlight={quote.translation.highlight} subtle />
+            </p>
+            <p className="mt-1.5 text-[10.5px] text-ink-400">{t('evidence.translationNote')}</p>
+          </div>
+        )}
+
         <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-[11.5px]">
-          <Field label="Reported figure" value={link.highlight ?? rec.value} strong />
-          <Field label="Metric" value={rec.metric} />
+          <Field label={t('evidence.reported')} value={reportedFigure(rec, link.highlight)} strong />
+          <Field label={t('evidence.metric')} value={rec.metric} />
           <Field
-            label="Published"
+            label={t('evidence.published')}
             value={formatDate(src.published)}
             icon={<CalendarDays className="size-3" />}
           />
-          <Field label="Geographic coverage" value={rec.geography} icon={<MapPin className="size-3" />} />
-          {rec.dataYear && <Field label="Data collected" value={rec.dataYear} />}
-          <Field label="Location in source" value={rec.location} />
+          <Field label={t('evidence.coverage')} value={rec.geography} icon={<MapPin className="size-3" />} />
+          {rec.dataYear && <Field label={t('evidence.collected')} value={rec.dataYear} />}
+          <Field label={t('evidence.location')} value={rec.location} />
         </dl>
 
         {rec.note && (
@@ -487,11 +523,49 @@ function EvidenceCard({ link, claimStatus: cs }: { link: EvidenceLink; claimStat
           className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-accent-700 hover:text-accent-800 hover:underline"
         >
           <FileText className="size-3.5" />
-          View in source document
+          {t('evidence.viewSource')}
           <ArrowUpRight className="size-3" />
         </button>
       </div>
     </article>
+  )
+}
+
+/** An excerpt in quotation marks, with the cited figure highlighted. */
+function Excerpt({
+  excerpt,
+  highlight,
+  subtle,
+  original,
+}: {
+  excerpt: string
+  highlight?: string
+  subtle?: boolean
+  /** English original shown in another interface language: keep English quotation marks. */
+  original?: boolean
+}) {
+  const { t } = useTranslation()
+  const [open, close] = t('evidence.quotes', { returnObjects: true, lng: original ? 'en' : undefined }) as unknown as [
+    string,
+    string,
+  ]
+  return (
+    <>
+      {open}
+      {splitExcerpt(excerpt, highlight).map((p, i) =>
+        p.mark ? (
+          <mark
+            key={i}
+            className={`rounded-sm px-0.5 font-semibold ${subtle ? 'bg-accent-50 text-ink-800' : 'bg-accent-100 text-ink-950'}`}
+          >
+            {p.text}
+          </mark>
+        ) : (
+          <span key={i}>{p.text}</span>
+        ),
+      )}
+      {close}
+    </>
   )
 }
 
@@ -519,22 +593,22 @@ function Field({
 
 function ModifiedBox({ claim }: { claim: Claim }) {
   const { state, dispatch } = useDemo()
+  const { t } = useTranslation()
   return (
     <div className="rounded-lg border border-edit-200 bg-edit-50 p-4">
-      <Eyebrow className="text-edit-700">Changed by reviewer</Eyebrow>
+      <Eyebrow className="text-edit-700">{t('evidence.changed')}</Eyebrow>
       <div className="mt-2 grid grid-cols-2 gap-3 text-[12.5px]">
         <div>
-          <div className="text-ink-500">Sourced value</div>
-          <div className="mt-0.5 font-semibold tabular text-ink-900">{claim.value}</div>
+          <div className="text-ink-500">{t('evidence.sourced')}</div>
+          <div className="mt-0.5 font-semibold tabular text-ink-900">{sourcedValue(claim.id)}</div>
         </div>
         <div>
-          <div className="text-ink-500">Reviewer value</div>
-          <div className="mt-0.5 font-semibold tabular text-edit-700">{state.overrides[claim.id]}</div>
+          <div className="text-ink-500">{t('evidence.reviewerValue')}</div>
+          <div className="mt-0.5 font-semibold tabular text-edit-700">{claimValue(state, claim.id)}</div>
         </div>
       </div>
       <p className="mt-3 text-[12px] leading-relaxed text-edit-700">
-        This figure no longer matches the cited evidence. It will be marked “Requires re-verification” in the approved
-        briefing until a source is added.
+        {t('evidence.changedNote')}
       </p>
       {state.approvedAt === null && (
         <button
@@ -543,7 +617,7 @@ function ModifiedBox({ claim }: { claim: Claim }) {
           className="mt-3 inline-flex h-7 items-center gap-1.5 rounded-md border border-edit-200 bg-white px-2.5 text-[12px] font-medium text-edit-700 hover:bg-edit-100"
         >
           <RotateCcw className="size-3.5" />
-          Revert to sourced value
+          {t('evidence.revert')}
         </button>
       )}
     </div>
@@ -553,6 +627,7 @@ function ModifiedBox({ claim }: { claim: Claim }) {
 /** The selected figure, with an inline editor directly beside it. */
 function ClaimValue({ claim, value, modified }: { claim: Claim; value: string; modified: boolean }) {
   const { state, dispatch } = useDemo()
+  const { t } = useTranslation()
   const canEdit = state.approvedAt === null
   const [editing, setEditing] = useState(canEdit && state.editMode)
   const [draft, setDraft] = useState(value)
@@ -569,14 +644,15 @@ function ClaimValue({ claim, value, modified }: { claim: Claim; value: string; m
   }, [editing])
 
   const trimmed = draft.trim()
-  const unchanged = trimmed === value
+  const unchanged = sameFigure(trimmed, value)
   const cancel = () => {
     setDraft(value)
     setEditing(false)
   }
   const save = () => {
     if (!trimmed || unchanged) return cancel()
-    if (trimmed === claim.value) dispatch({ type: 'revertFigure', claimId: claim.id })
+    if (sameFigure(trimmed, claim.value) || trimmed === sourcedValue(claim.id))
+      dispatch({ type: 'revertFigure', claimId: claim.id })
     else dispatch({ type: 'overrideFigure', claimId: claim.id, value: trimmed })
     setEditing(false)
   }
@@ -591,7 +667,7 @@ function ClaimValue({ claim, value, modified }: { claim: Claim; value: string; m
         }}
       >
         <label htmlFor={`edit-${claim.id}`} className="sr-only">
-          Edit value: {claim.label}
+          {t('evidence.editLabel', { label: claim.label })}
         </label>
         <div className="flex items-center gap-2">
           <input
@@ -611,24 +687,27 @@ function ClaimValue({ claim, value, modified }: { claim: Claim; value: string; m
           <button
             type="submit"
             disabled={!trimmed || unchanged}
-            className="inline-flex h-11 items-center gap-1.5 rounded-md bg-edit-600 px-3.5 text-[13px] font-medium text-white hover:bg-edit-700 disabled:bg-ink-200 disabled:text-ink-500"
+            className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-md bg-edit-600 px-3.5 text-[13px] font-medium text-white hover:bg-edit-700 disabled:bg-ink-200 disabled:text-ink-500"
           >
             <Check className="size-4" />
-            Save
+            {t('evidence.save')}
           </button>
           <button
             type="button"
             onClick={cancel}
-            className="h-11 rounded-md px-2.5 text-[13px] font-medium text-ink-600 hover:bg-ink-50 hover:text-ink-900"
+            className="h-11 shrink-0 rounded-md px-2.5 text-[13px] font-medium text-ink-600 hover:bg-ink-50 hover:text-ink-900"
           >
-            Cancel
+            {t('common.cancel')}
           </button>
         </div>
         <p className="mt-2 flex gap-1.5 text-[11.5px] leading-relaxed text-ink-500">
           <Info className="mt-px size-3.5 shrink-0 text-edit-500" />
           <span>
-            Sourced value: <span className="font-medium text-ink-700 tabular">{claim.value}</span>. Saving a different
-            value marks this figure “Requires re-verification”; the evidence below is kept unchanged.
+            <Trans
+              i18nKey="evidence.editInfo"
+              values={{ value: sourcedValue(claim.id) }}
+              components={{ b: <span className="font-medium text-ink-700 tabular" /> }}
+            />
           </span>
         </p>
       </form>
@@ -645,7 +724,7 @@ function ClaimValue({ claim, value, modified }: { claim: Claim; value: string; m
         >
           {value}
         </span>
-        {modified && <span className="text-[13px] text-ink-400 line-through">{claim.value}</span>}
+        {modified && <span className="text-[13px] text-ink-400 line-through">{sourcedValue(claim.id)}</span>}
       </div>
       {canEdit && (
         <button
@@ -654,7 +733,7 @@ function ClaimValue({ claim, value, modified }: { claim: Claim; value: string; m
           className="mt-2 inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-line bg-white px-2.5 text-[12.5px] font-medium text-ink-700 shadow-card hover:border-edit-200 hover:bg-edit-50 hover:text-edit-700"
         >
           <PenLine className="size-3.5" />
-          Edit value
+          {t('evidence.editValue')}
         </button>
       )}
     </div>

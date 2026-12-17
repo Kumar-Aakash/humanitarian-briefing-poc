@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Check, ScanSearch, Undo2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { NOTICE_BY_ID } from '../../data/claims'
 import { formatScenarioTime } from '../../lib/time'
 import { STATUS_META } from '../../lib/status'
@@ -8,6 +9,7 @@ import { focusClaim } from './focus'
 
 export function NoticeCallout({ id }: { id: string }) {
   const { state, dispatch } = useDemo()
+  const { t } = useTranslation()
   const notice = NOTICE_BY_ID[id]
   const m = STATUS_META[notice.kind]
   const Icon = m.icon
@@ -29,7 +31,7 @@ export function NoticeCallout({ id }: { id: string }) {
           <div className="mt-1 text-[14px] font-semibold text-ink-900">{notice.title}</div>
           <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">{notice.body}</p>
           <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-600">
-            <span className="font-medium text-ink-700">Suggested follow-up: </span>
+            <span className="font-medium text-ink-700">{t('notice.followUp')}</span>
             {notice.recommendation}
           </p>
         </div>
@@ -41,7 +43,7 @@ export function NoticeCallout({ id }: { id: string }) {
           className="inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[12.5px] font-medium text-ink-600 hover:bg-ink-50 hover:text-ink-900"
         >
           <ScanSearch className="size-3.5" />
-          Inspect evidence
+          {t('notice.inspect')}
         </button>
         {ackAt ? (
           <motion.div
@@ -53,15 +55,15 @@ export function NoticeCallout({ id }: { id: string }) {
               <span className="flex size-4 items-center justify-center rounded-full bg-accent-500 text-white">
                 <Check className="size-2.5" strokeWidth={3.5} />
               </span>
-              Acknowledged by reviewer · {formatScenarioTime(state, ackAt, true)}
+              {t('notice.acknowledgedBy', { time: formatScenarioTime(state, ackAt, true) })}
             </span>
             {!approved && (
               <button
                 type="button"
                 onClick={() => dispatch({ type: 'unacknowledge', noticeId: id })}
                 className="rounded p-1 text-ink-400 hover:bg-ink-50 hover:text-ink-700"
-                aria-label="Undo acknowledgement"
-                title="Undo acknowledgement"
+                aria-label={t('notice.undo')}
+                title={t('notice.undo')}
               >
                 <Undo2 className="size-3.5" />
               </button>
@@ -75,7 +77,7 @@ export function NoticeCallout({ id }: { id: string }) {
             className="inline-flex h-7 items-center gap-1.5 rounded-md border border-ink-200 bg-white px-2.5 text-[12.5px] font-medium text-ink-800 shadow-card hover:border-ink-300 hover:bg-ink-50"
           >
             <Check className="size-3.5" />
-            Acknowledge uncertainty
+            {t('notice.acknowledge')}
           </button>
         )}
       </div>

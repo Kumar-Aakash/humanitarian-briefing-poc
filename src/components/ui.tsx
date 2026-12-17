@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { STATUS_META } from '../lib/status'
 import type { ClaimStatus } from '../types'
 
@@ -71,18 +72,20 @@ export function Eyebrow({ children, className = '' }: { children: ReactNode; cla
 }
 
 export function DemoDataTag({ className = '' }: { className?: string }) {
+  const { t } = useTranslation()
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border border-dashed border-ink-300 px-2 py-0.5 text-[11px] font-medium text-ink-600 ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border border-dashed border-ink-300 px-2 py-0.5 text-[11px] font-medium whitespace-nowrap text-ink-600 ${className}`}
     >
       <span className="size-1.5 rounded-full bg-ink-400" aria-hidden />
-      Illustrative demo data
+      {t('common.demoData')}
     </span>
   )
 }
 
 /** Wordmark for the concept product. */
 export function Brand({ compact = false }: { compact?: boolean }) {
+  const { t } = useTranslation()
   return (
     <div className="flex items-center gap-2.5">
       <svg viewBox="0 0 32 32" className="size-7 shrink-0" aria-hidden>
@@ -93,7 +96,7 @@ export function Brand({ compact = false }: { compact?: boolean }) {
       </svg>
       <div className="leading-tight">
         <div className="text-[15px] font-semibold tracking-tight text-ink-950">Evidence Desk</div>
-        {!compact && <div className="text-[11px] text-ink-500">Humanitarian briefing workspace · concept</div>}
+        {!compact && <div className="hidden text-[11px] whitespace-nowrap text-ink-500 lg:block">{t('brand.tagline')}</div>}
       </div>
     </div>
   )

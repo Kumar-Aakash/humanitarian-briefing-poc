@@ -1,12 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, FastForward, Loader2, MapPin } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { CLAIMS, NOTICES } from '../data/claims'
 import { EVIDENCE } from '../data/evidence'
 import { REGION_CHIPS, RESEARCH_SOURCE_ORDER, RESEARCH_STAGES } from '../data/research'
-import { BRIEFING_SUBTITLE, BRIEFING_TITLE } from '../data/scenario'
+import { BRIEFING } from '../data/scenario'
 import { SOURCE_BY_ID } from '../data/sources'
 import { formatDate } from '../lib/format'
+import { sourceText } from '../i18n/sourceText'
 import { STATUS_META } from '../lib/status'
 import { useDemo } from '../state/demo'
 import { Button, Eyebrow } from '../components/ui'
@@ -30,6 +32,7 @@ function stageProgress(i: number, t: number) {
 
 export function ResearchScreen() {
   const { dispatch } = useDemo()
+  const { t } = useTranslation()
   const [elapsed, setElapsed] = useState(0)
   const startRef = useRef<number | null>(null)
   const offsetRef = useRef(0)
@@ -75,10 +78,10 @@ export function ResearchScreen() {
   const linked = Math.round(stageProgress(5, elapsed) * CLAIMS.length)
 
   const counters = [
-    { label: 'Sources consulted', value: sourcesShown },
-    { label: 'Evidence records', value: recordsFound },
-    { label: 'Figures linked to evidence', value: linked },
-    { label: 'Issues flagged', value: flagsShown },
+    { label: t('research.counters.sources'), value: sourcesShown },
+    { label: t('research.counters.records'), value: recordsFound },
+    { label: t('research.counters.linked'), value: linked },
+    { label: t('research.counters.flagged'), value: flagsShown },
   ]
 
   return (
@@ -92,23 +95,23 @@ export function ResearchScreen() {
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>Research & analysis · simulated</Eyebrow>
+              <Eyebrow>{t('research.eyebrow')}</Eyebrow>
               <h1 className="mt-1.5 text-xl font-semibold tracking-tight text-ink-950">
-                {done ? 'Briefing note ready for review' : 'Preparing the humanitarian briefing note'}
+                {done ? t('research.titleDone') : t('research.titleRunning')}
               </h1>
-              <p className="mt-1 text-[13px] text-ink-500">{BRIEFING_TITLE} · {BRIEFING_SUBTITLE}</p>
+              <p className="mt-1 text-[13px] text-ink-500">{BRIEFING.title} · {BRIEFING.subtitle}</p>
             </div>
             <div className="flex items-center gap-4">
               <div className="text-right">
                 <div className="text-[28px] leading-none font-semibold tabular text-ink-950">{pct}%</div>
                 <div className="mt-1 text-[12px] text-ink-500">
-                  Stage {Math.min(stageIdx + 1, RESEARCH_STAGES.length)} of {RESEARCH_STAGES.length}
+                  {t('research.stageOf', { n: Math.min(stageIdx + 1, RESEARCH_STAGES.length), total: RESEARCH_STAGES.length })}
                 </div>
               </div>
               {!done && (
-                <Button variant="ghost" size="sm" onClick={skip} aria-label="Skip the research animation">
+                <Button variant="ghost" size="sm" onClick={skip} aria-label={t('research.skipAria')}>
                   <FastForward className="size-3.5" />
-                  Skip
+                  {t('research.skip')}
                 </Button>
               )}
             </div>
@@ -119,7 +122,7 @@ export function ResearchScreen() {
             aria-valuenow={pct}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-label="Overall research progress"
+            aria-label={t('research.progressAria')}
           >
             <div
               className={`h-full rounded-full transition-[background-color] ${done ? 'bg-accent-500' : 'bg-ink-800'}`}
@@ -135,7 +138,7 @@ export function ResearchScreen() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05 }}
             className="rounded-xl border border-line bg-white p-2 shadow-card lg:col-span-5"
-            aria-label="Research stages"
+            aria-label={t('research.stagesAria')}
           >
             {RESEARCH_STAGES.map((st, i) => {
               const state = i < stageIdx ? 'done' : i === stageIdx ? 'active' : 'pending'
@@ -184,8 +187,8 @@ export function ResearchScreen() {
                       </div>
                     )}
                   </div>
-                  <span className="mt-0.5 text-[11px] font-medium text-ink-400">
-                    {state === 'done' ? 'Complete' : state === 'active' ? 'In progress' : ''}
+                  <span className="mt-0.5 shrink-0 text-[11px] font-medium text-ink-400">
+                    {state === 'done' ? t('research.complete') : state === 'active' ? t('research.inProgress') : ''}
                   </span>
                 </li>
               )
@@ -204,15 +207,15 @@ export function ResearchScreen() {
             </div>
 
             <div className="rounded-xl border border-line bg-white p-4 shadow-card">
-              <div className="flex items-center justify-between">
-                <Eyebrow>Affected areas identified</Eyebrow>
-                <span className="text-[11px] text-ink-400">Philippines (PH)</span>
+              <div className="flex items-center justify-between gap-3">
+                <Eyebrow>{t('research.areas')}</Eyebrow>
+                <span className="text-[11px] text-ink-400">{t('research.country')}</span>
               </div>
               <div className="mt-3 flex min-h-[46px] flex-wrap gap-2">
                 <AnimatePresence>
                   {REGION_CHIPS.slice(0, regionsShown).map((r) => (
                     <motion.div
-                      key={r.name}
+                      key={r.code}
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="flex items-center gap-2 rounded-lg border border-line bg-ink-50/60 px-3 py-1.5"
@@ -221,25 +224,26 @@ export function ResearchScreen() {
                       <div className="leading-tight">
                         <div className="text-[13px] font-medium text-ink-900">{r.name}</div>
                         <div className="text-[11px] text-ink-500">
-                          {r.code} · {r.provinces} provinces
+                          {t('research.provinces', { code: r.code, count: r.provinces })}
                         </div>
                       </div>
                     </motion.div>
                   ))}
                 </AnimatePresence>
-                {regionsShown === 0 && <div className="self-center text-[12.5px] text-ink-400">Awaiting alert analysis…</div>}
+                {regionsShown === 0 && <div className="self-center text-[12.5px] text-ink-400">{t('research.awaiting')}</div>}
               </div>
             </div>
 
             <div className="rounded-xl border border-line bg-white p-4 shadow-card">
-              <div className="flex items-center justify-between">
-                <Eyebrow>Source collection</Eyebrow>
-                <span className="text-[11px] text-ink-400">Sample dataset · no live connections</span>
+              <div className="flex items-center justify-between gap-3">
+                <Eyebrow>{t('research.collection')}</Eyebrow>
+                <span className="text-right text-[11px] text-ink-400">{t('research.collectionTag')}</span>
               </div>
               <div className="mt-3 grid min-h-[60px] grid-cols-1 gap-2 sm:grid-cols-2">
                 <AnimatePresence>
                   {RESEARCH_SOURCE_ORDER.slice(0, sourcesShown).map((id, i) => {
                     const src = SOURCE_BY_ID[id]
+                    const text = sourceText(src)
                     const checked = i < sourcesChecked || done
                     return (
                       <motion.div
@@ -251,36 +255,42 @@ export function ResearchScreen() {
                         className="flex items-center gap-2.5 rounded-lg border border-line-soft px-2.5 py-2"
                       >
                         <span className="w-[62px] shrink-0 rounded bg-ink-900 px-1 py-1 text-center text-[10px] leading-tight font-semibold tracking-wide break-words text-white">
-                          {src.orgShort}
+                          {text.orgShort}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <div className="truncate text-[12.5px] font-medium text-ink-800" title={src.title}>{src.title}</div>
+                          <div
+                            className="truncate text-[12.5px] font-medium text-ink-800"
+                            title={text.titleTranslation ? `${text.title}\n${text.titleTranslation}` : text.title}
+                            lang={text.titleTranslation ? 'en' : undefined}
+                          >
+                            {text.title}
+                          </div>
                           <div className="truncate text-[11px] text-ink-500">
-                            {src.kind} · {formatDate(src.published)} · {RECORDS_BY_SOURCE[id]} record
-                            {RECORDS_BY_SOURCE[id] === 1 ? '' : 's'}
+                            {src.kind} · {formatDate(src.published)} ·{' '}
+                            {t('research.records', { count: RECORDS_BY_SOURCE[id] })}
                           </div>
                         </div>
                         {checked ? (
-                          <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-ok-50 text-ok-600" title="Cross-checked">
-                            <Check className="size-3" strokeWidth={3} aria-label="Cross-checked" />
+                          <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-ok-50 text-ok-600" title={t('research.crossChecked')}>
+                            <Check className="size-3" strokeWidth={3} aria-label={t('research.crossChecked')} />
                           </span>
                         ) : (
-                          <Loader2 className="size-3.5 shrink-0 animate-spin text-ink-400" aria-label="Reading" />
+                          <Loader2 className="size-3.5 shrink-0 animate-spin text-ink-400" aria-label={t('research.reading')} />
                         )}
                       </motion.div>
                     )
                   })}
                 </AnimatePresence>
                 {sourcesShown === 0 && (
-                  <div className="self-center text-[12.5px] text-ink-400">Sources will appear as they are collected…</div>
+                  <div className="self-center text-[12.5px] text-ink-400">{t('research.sourcesWaiting')}</div>
                 )}
               </div>
             </div>
 
             <div className="rounded-xl border border-line bg-white p-4 shadow-card">
-              <div className="flex items-center justify-between">
-                <Eyebrow>Evidence quality checks</Eyebrow>
-                <span className="text-[11px] text-ink-400">Flagged for human review</span>
+              <div className="flex items-center justify-between gap-3">
+                <Eyebrow>{t('research.checks')}</Eyebrow>
+                <span className="text-right text-[11px] text-ink-400">{t('research.checksTag')}</span>
               </div>
               <ul className="mt-3 min-h-[40px] space-y-1.5">
                 <AnimatePresence>
@@ -301,7 +311,7 @@ export function ResearchScreen() {
                     )
                   })}
                 </AnimatePresence>
-                {flagsShown === 0 && <li className="text-[12.5px] text-ink-400">Checks run after cross-referencing…</li>}
+                {flagsShown === 0 && <li className="text-[12.5px] text-ink-400">{t('research.checksWaiting')}</li>}
               </ul>
             </div>
           </div>

@@ -30,5 +30,7 @@ export const ALERT = {
     'A severe tropical cyclone has brought destructive winds, intense rainfall, flooding and landslides to Eastern Visayas, Bicol and Central Luzon. Flooded roads, damaged bridges and disrupted communications are limiting access to several remote communities.',
 }
 
-export const BRIEFING_TITLE = 'Philippines Severe Typhoon Emergency'
-export const BRIEFING_SUBTITLE = 'Eastern Visayas, Bicol and Central Luzon'
+export const BRIEFING = {
+  title: 'Philippines Severe Typhoon Emergency',
+  subtitle: 'Eastern Visayas, Bicol and Central Luzon',
+}

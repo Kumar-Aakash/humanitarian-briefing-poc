@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 import { AppHeader } from './components/AppHeader'
 import { SourcePreviewModal } from './components/SourcePreviewModal'
 import { IntakeScreen } from './screens/IntakeScreen'
@@ -27,6 +28,9 @@ function Stage() {
 }
 
 export default function App() {
+  // Subscribing here re-renders the whole tree when the language changes. Demo
+  // state lives in the reducer below and is language-neutral, so nothing resets.
+  useTranslation()
   return (
     <DemoProvider>
       <div className="flex h-dvh flex-col overflow-hidden">

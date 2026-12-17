@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useDemo } from '../../state/demo'
 
 /**
@@ -7,6 +8,7 @@ import { useDemo } from '../../state/demo'
  */
 export function EditableText({ k, original }: { k: string; original: string }) {
   const { state, dispatch } = useDemo()
+  const { t } = useTranslation()
   const ref = useRef<HTMLSpanElement>(null)
   const text = state.textEdits[k] ?? original
   const editable = state.editMode && state.approvedAt === null
@@ -24,7 +26,7 @@ export function EditableText({ k, original }: { k: string; original: string }) {
       spellCheck={editable}
       data-editable={editable ? 'true' : undefined}
       role={editable ? 'textbox' : undefined}
-      aria-label={editable ? 'Edit briefing text' : undefined}
+      aria-label={editable ? t('doc.editText') : undefined}
       onBlur={(e) => {
         const value = (e.currentTarget.textContent ?? '').replace(/\s+/g, ' ')
         dispatch({ type: 'editText', key: k, value, original })

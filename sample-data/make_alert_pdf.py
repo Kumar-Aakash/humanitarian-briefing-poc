@@ -1,4 +1,7 @@
-"""Generate the fictional sample crisis alert PDF for the Evidence Desk demo."""
+"""Generate the fictional sample crisis alert PDF for the Evidence Desk demo.
+
+Usage: python make_alert_pdf.py <out.pdf> [en|fr]
+"""
 import sys
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
@@ -8,6 +11,9 @@ from reportlab.lib.units import mm
 from reportlab.platypus import (CondPageBreak, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle)
 
 OUT = sys.argv[1]
+LANG = sys.argv[2] if len(sys.argv) > 2 else 'en'
+from alert_text import TEXT  # noqa: E402
+T = TEXT[LANG]
 
 INK = colors.HexColor('#111827')
 MUTED = colors.HexColor('#6b7280')
@@ -38,13 +44,13 @@ def page_decor(c, doc):
     c.setFillColor(colors.Color(0, 0, 0, alpha=0.04))
     c.translate(w / 2, h / 2)
     c.rotate(30)
-    c.drawCentredString(0, 0, 'SAMPLE DOCUMENT')
+    c.drawCentredString(0, 0, T['watermark'])
     c.restoreState()
     c.saveState()
     c.setFont('Helvetica', 7.5)
     c.setFillColor(MUTED)
-    c.drawString(18 * mm, 12 * mm, 'DEMO-ALERT-PHL-1215 · Fictional crisis alert created for demonstration purposes only')
-    c.drawRightString(w - 18 * mm, 12 * mm, f'Page {doc.page}')
+    c.drawString(18 * mm, 12 * mm, T['footer'])
+    c.drawRightString(w - 18 * mm, 12 * mm, f"{T['page']} {doc.page}")
     c.setStrokeColor(TEAL)
     c.setLineWidth(3)
     c.line(18 * mm, h - 14 * mm, 40 * mm, h - 14 * mm)
@@ -73,16 +79,11 @@ def meta_table(rows):
 
 
 def regional_table():
-    head = ['Region', 'Affected population', 'Displaced population', 'Damaged houses', 'Evacuation centres']
-    rows = [
-        ['Eastern Visayas', '420,000', '65,000', '16,000', '150'],
-        ['Bicol', '280,000', '40,000', '10,500', '110'],
-        ['Central Luzon', '150,000', '20,000', '6,000', '60'],
-        ['Total', '850,000', '125,000', '32,500', '320'],
-    ]
+    head = T['table_head']
+    rows = T['table_rows']
     data = [[Paragraph(h, cellb) for h in head]]
     for r in rows:
-        st = cellb if r[0] == 'Total' else cell
+        st = cellb if r is rows[-1] else cell
         data.append([Paragraph(x, st) for x in r])
     t = Table(data, colWidths=[38 * mm, 34 * mm, 36 * mm, 32 * mm, 34 * mm], repeatRows=1)
     t.setStyle(TableStyle([
@@ -120,90 +121,42 @@ def region_block(head, items):
 
 
 story = [
-    Paragraph('CRISIS ALERT · MEMBER AGENCY SUBMISSION', sub),
+    Paragraph(T['kicker'], sub),
     Spacer(1, 6),
-    Paragraph('Philippines Severe Typhoon Emergency — Crisis Alert', h1),
+    Paragraph(T['title'], h1),
     Spacer(1, 4),
-    callout('ILLUSTRATIVE SAMPLE: This is a fictional humanitarian crisis scenario created exclusively for '
-            'demonstration purposes. The crisis, statistics and submitting agency are not real.'),
+    callout(T['banner']),
     Spacer(1, 10),
-    meta_table([
-        ('Alert reference', 'DEMO-ALERT-PHL-1215'),
-        ('Alert date', '15 December 2026'),
-        ('Submitted by', 'Visayas Community Response Network (fictional member agency)'),
-        ('Country', 'Philippines (PH)'),
-        ('Crisis type', 'Tropical Cyclone'),
-        ('Secondary hazards', 'Flooding and Landslides'),
-        ('Crisis severity', 'High'),
-        ('Affected regions', 'Eastern Visayas, Bicol and Central Luzon'),
-        ('Estimated affected', '850,000 people'),
-        ('Estimated displaced', '125,000 people'),
-        ('Damaged houses', '32,500'),
-        ('Active evacuation centres', '320'),
-    ]),
-
-    Paragraph('1. Situation overview', h2),
-    Paragraph('A severe tropical cyclone has impacted multiple regions of the Philippines, bringing destructive '
-              'winds, intense rainfall, widespread flooding and landslides.', body),
-    Paragraph('Eastern Visayas, Bicol and Central Luzon have experienced significant damage to residential '
-              'buildings, public infrastructure, agricultural land and essential services.', body),
-
-    Paragraph('2. Scale of the crisis', h2),
-    Paragraph('Preliminary illustrative assessments indicate that approximately 850,000 people have been '
-              'affected, with an estimated 125,000 displaced from their homes. Approximately 32,500 houses have '
-              'sustained damage, while 320 evacuation centres are providing temporary accommodation and emergency '
-              'assistance.', body),
+    meta_table(T['meta']),
+    Paragraph(T['s1'], h2),
+    *[Paragraph(x, body) for x in T['s1_body']],
+    Paragraph(T['s2'], h2),
+    Paragraph(T['s2_body'], body),
     KeepTogether([
-        Paragraph('Table 1 · Regional impact (illustrative sample data)', small),
+        Paragraph(T['table_caption'], small),
         Spacer(1, 4),
         regional_table(),
     ]),
     Spacer(1, 6),
-
     CondPageBreak(70 * mm),
-    Paragraph('3. Regional situation', h2),
-    *region_block('<b>Eastern Visayas.</b> Most severely affected region in the sample scenario.', [
-        'Extensive residential and infrastructure damage.',
-        'Coastal flooding and strong winds.',
-        'Significant population displacement.',
-        'Disrupted access to safe drinking water.',
-        'Priority needs: emergency shelter, clean water, food and healthcare.',
-    ]),
-    *region_block('<b>Bicol.</b>', [
-        'Widespread flooding and landslides.',
-        'Agricultural damage and livelihood disruption.',
-        'Several communities remain difficult to access.',
-        'Incomplete healthcare facility damage assessments.',
-        'Priority needs: food, healthcare, shelter and sanitation.',
-    ]),
-    *region_block('<b>Central Luzon.</b>', [
-        'Flooding in low-lying communities.',
-        'Damage to agricultural land and residential properties.',
-        'Temporary displacement and disruption of essential services.',
-        'Priority needs: food assistance, clean water and livelihood support.',
-    ]),
-
-    Paragraph('4. Humanitarian needs', h2),
-    Paragraph('Affected communities face urgent humanitarian needs, including emergency shelter, food assistance, '
-              'safe drinking water, sanitation and essential healthcare services.', body),
-
-    Paragraph('5. Humanitarian access', h2),
-    Paragraph('Flooded roads, damaged bridges and disrupted communication networks are limiting humanitarian access '
-              'to several remote communities.', body),
-
-    Paragraph('6. Information gaps', h2),
-    Paragraph('Further assessments are required to establish the full extent of infrastructure damage, healthcare '
-              'disruption and humanitarian needs in inaccessible areas.', body),
+    Paragraph(T['s3'], h2),
+    *[x for head_, items in T['regions'] for x in region_block(head_, items)],
+    Paragraph(T['s4'], h2),
+    Paragraph(T['s4_body'], body),
+    Paragraph(T['s5'], h2),
+    Paragraph(T['s5_body'], body),
+    Paragraph(T['s6'], h2),
+    Paragraph(T['s6_body'], body),
     Spacer(1, 14),
-    Paragraph('This document is fictional sample data prepared for a proof-of-concept demonstration. It does not '
-              'describe a real event and is not an official document of any organisation.', small),
+    Paragraph(T['closing'], small),
 ]
 
 doc = SimpleDocTemplate(
     OUT, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=22 * mm, bottomMargin=20 * mm,
-    title='Philippines Severe Typhoon Emergency — Crisis Alert (Sample)',
-    author='Visayas Community Response Network (fictional)',
-    subject='Fictional crisis alert for demonstration purposes',
+    title=T['pdf_title'],
+    author=T['pdf_author'],
+    subject=T['pdf_subject'],
+    lang='fr-FR' if LANG == 'fr' else 'en-GB',
 )
 doc.build(story, onFirstPage=page_decor, onLaterPages=page_decor)
 print('wrote', OUT)

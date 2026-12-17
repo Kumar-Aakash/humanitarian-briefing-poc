@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { BadgeCheck, Clock, PenLine, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { SECTIONS } from '../data/briefing'
 import { SCENARIO } from '../data/scenario'
 import { formatElapsed } from '../lib/format'
@@ -13,6 +14,7 @@ import { Button } from '../components/ui'
 
 export function ReviewScreen() {
   const { state, dispatch } = useDemo()
+  const { t } = useTranslation()
   const scrollRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(SECTIONS[0].id)
   const [approveOpen, setApproveOpen] = useState(false)
@@ -67,8 +69,8 @@ export function ReviewScreen() {
       />
       <div className="flex min-h-0 flex-1">
         <aside
-          className="scroll-thin hidden w-[248px] shrink-0 overflow-y-auto border-r border-line bg-white/70 lg:block 2xl:w-[272px]"
-          aria-label="Document navigation and review progress"
+          className="scroll-thin hidden w-[248px] shrink-0 overflow-y-auto border-r border-line bg-white/70 xl:block 2xl:w-[272px]"
+          aria-label={t('review.navAria')}
         >
           <SectionNav active={active} onNavigate={navigate} />
         </aside>
@@ -85,7 +87,7 @@ export function ReviewScreen() {
         {isDesktop && (
           <aside
             className="w-[392px] shrink-0 border-l border-line bg-white 2xl:w-[440px]"
-            aria-label="Glass Box evidence panel"
+            aria-label={t('review.panelAria')}
           >
             <EvidencePanel />
           </aside>
@@ -100,7 +102,7 @@ export function ReviewScreen() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              aria-label="Glass Box evidence panel"
+              aria-label={t('review.panelAria')}
             >
               <EvidencePanel />
             </motion.aside>
@@ -142,6 +144,7 @@ function ApprovalWatcher({ onApproved }: { onApproved: () => void }) {
 
 function ReviewToolbar({ onApprove, onShowSuccess }: { onApprove: () => void; onShowSuccess: () => void }) {
   const { state, dispatch } = useDemo()
+  const { t } = useTranslation()
   const progress = reviewProgress(state)
   const approved = state.approvedAt !== null
   const [now, setNow] = useState(() => Date.now())
@@ -170,7 +173,7 @@ function ReviewToolbar({ onApprove, onShowSuccess }: { onApprove: () => void; on
               className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent-600 px-2.5 py-1 text-[12px] font-semibold text-white hover:bg-accent-700"
             >
               <BadgeCheck className="size-3.5" />
-              Human Reviewed & Approved
+              {t('review.approvedBadge')}
             </motion.button>
           ) : (
             <motion.span
@@ -181,17 +184,17 @@ function ReviewToolbar({ onApprove, onShowSuccess }: { onApprove: () => void; on
               className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-ink-200 bg-ink-50 px-2.5 py-1 text-[12px] font-semibold text-ink-700"
             >
               <span className="size-1.5 rounded-full bg-ink-500" />
-              AI-Generated Draft
+              {t('review.draftBadge')}
             </motion.span>
           )}
         </AnimatePresence>
         <span className="hidden truncate text-[13px] text-ink-500 md:inline">
-          Briefing note · Philippines typhoon
+          {t('review.noteLabel')}
         </span>
       </div>
 
       <div className="ml-auto flex items-center gap-3">
-        <div className="hidden items-center gap-2.5 xl:flex" title="Review time against the 15-minute target">
+        <div className="hidden items-center gap-2.5 xl:flex" title={t('review.timerTitle', { minutes: SCENARIO.reviewTargetMinutes })}>
           <Clock className="size-3.5 text-ink-400" />
           <div className="w-24">
             <div className="flex justify-between text-[11px] text-ink-500 tabular">
@@ -215,18 +218,18 @@ function ReviewToolbar({ onApprove, onShowSuccess }: { onApprove: () => void; on
             className={state.editMode ? '!bg-edit-600 hover:!bg-edit-700' : ''}
           >
             {state.editMode ? <X className="size-3.5" /> : <PenLine className="size-3.5" />}
-            {state.editMode ? 'Done editing' : 'Edit content'}
+            {state.editMode ? t('review.doneEditing') : t('review.editContent')}
           </Button>
         )}
 
         {!approved && (
           <div className="flex items-center gap-2.5">
-            <span className="hidden text-[12px] tabular text-ink-500 sm:inline">
-              {progress.done}/{progress.total} uncertainties acknowledged
+            <span className="hidden text-[12px] whitespace-nowrap tabular text-ink-500 xl:inline">
+              {t('review.ackCount', { done: progress.done, total: progress.total })}
             </span>
             <Button variant="success" size="sm" onClick={onApprove}>
               <BadgeCheck className="size-3.5" />
-              Approve Briefing
+              {t('review.approve')}
             </Button>
           </div>
         )}

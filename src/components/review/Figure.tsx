@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { CLAIM_BY_ID } from '../../data/claims'
 import { CLAIM_ORDER } from '../../data/briefing'
 import { STATUS_META } from '../../lib/status'
@@ -19,10 +20,11 @@ export function Figure({
   display?: string
 }) {
   const { state, dispatch } = useDemo()
+  const { t } = useTranslation()
   const claim = CLAIM_BY_ID[id]
   const status = claimStatus(state, id)
   const m = STATUS_META[status]
-  const value = state.overrides[id] ?? display ?? claimValue(state, id)
+  const value = state.overrides[id] ? claimValue(state, id) : (display ?? claimValue(state, id))
   const n = CLAIM_ORDER.indexOf(id) + 1
   const selected = state.selectedClaimId === id
   const Icon = m.icon
@@ -48,7 +50,7 @@ export function Figure({
       data-claim={id}
       onClick={() => dispatch({ type: 'selectClaim', id })}
       aria-pressed={selected}
-      aria-label={`${prefix}${value} — ${claim.label}. Evidence status: ${m.label}. Show evidence.`}
+      aria-label={t('figure.aria', { value: `${prefix}${value}`, label: claim.label, status: m.label })}
       className={`${base} ${tone} ${sizes[variant]}`}
     >
       {prefix}

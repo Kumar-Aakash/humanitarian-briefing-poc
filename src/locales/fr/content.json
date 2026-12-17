@@ -1,0 +1,456 @@
+{
+  "regions": {
+    "Eastern Visayas": "Visayas orientales",
+    "Bicol": "Bicol",
+    "Central Luzon": "Luzon central"
+  },
+  "alert": {
+    "fileName": "Exemple_Alerte_Crise_Philippines_Typhon.pdf",
+    "fileSize": "7 Ko",
+    "submittedBy": "Visayas Community Response Network",
+    "submittedByNote": "organisation membre fictive",
+    "crisisType": "Cyclone tropical",
+    "secondaryHazards": "Inondations et glissements de terrain",
+    "severity": "Élevée",
+    "country": "Philippines",
+    "regions": [
+      "Visayas orientales",
+      "Bicol",
+      "Luzon central"
+    ],
+    "needs": [
+      "Abris d'urgence",
+      "Alimentation",
+      "Eau potable",
+      "Assainissement",
+      "Soins de santé"
+    ],
+    "alertDate": "15 décembre 2026",
+    "summary": "Un violent cyclone tropical a provoqué des vents destructeurs, des pluies intenses, des inondations et des glissements de terrain dans les Visayas orientales, le Bicol et le Luzon central. Des routes inondées, des ponts endommagés et des communications perturbées limitent l'accès à plusieurs communautés isolées."
+  },
+  "briefing": {
+    "title": "Urgence liée à un violent typhon aux Philippines",
+    "subtitle": "Visayas orientales, Bicol et Luzon central",
+    "sections": {
+      "summary": "Résumé analytique",
+      "pre-crisis": "Situation avant la crise",
+      "national": "Impact national",
+      "regional": "Impact régional",
+      "needs": "Besoins humanitaires prioritaires",
+      "gaps": "Lacunes et incertitudes des données"
+    },
+    "blocks": {
+      "sum-1": "Un violent cyclone tropical a causé d'importantes perturbations humanitaires dans les Visayas orientales, le Bicol et le Luzon central, aux Philippines, entraînant des vents destructeurs, des pluies intenses, des inondations généralisées et des glissements de terrain.",
+      "sum-2": "Selon des évaluations préliminaires à titre indicatif, {total-affected} personnes ont été touchées dans {regions} régions, dont {displaced-total} personnes déplacées. Environ {houses-total} maisons ont été endommagées et {centres-total} centres d'évacuation accueillent les communautés touchées. Les sources divergent sur l'ampleur de l'impact dans les Visayas orientales ; le total national repose sur l'estimation de travail provisoire retenue pour cette région.",
+      "sum-3": "Les abris d'urgence, l'assistance alimentaire, l'eau potable, l'assainissement et les soins de santé demeurent les principales priorités humanitaires. Des routes inondées, des ponts endommagés et des réseaux de communication perturbés limitent l'accès humanitaire à plusieurs communautés isolées.",
+      "pre-1": "Avant le cyclone, plusieurs communautés vulnérables étaient déjà exposées à des inondations saisonnières récurrentes, à l'insécurité des moyens d'existence et à un accès limité aux services essentiels. Les populations côtières et rurales étaient particulièrement vulnérables en raison de leur dépendance à l'agriculture, à la pêche et aux infrastructures locales.",
+      "pre-2": "L'insécurité alimentaire était déjà préoccupante dans certaines parties des régions touchées. L'information la plus récente sur la sécurité alimentaire est une {food-insecure} du PAM publiée le 20 octobre 2026. Elle est antérieure au typhon et ne reflète pas la situation après la catastrophe.",
+      "pre-3": "Le cyclone a aggravé ces vulnérabilités existantes, accroissant les besoins humanitaires et exerçant une pression supplémentaire sur les dispositifs d'intervention locaux.",
+      "nat-1": "Le cyclone a provoqué d'importants déplacements de population, des dommages aux logements, des pertes agricoles et la perturbation des services essentiels dans les régions touchées. Environ {houses-total} maisons ont été endommagées à ce jour.",
+      "nat-2": "Les dommages aux infrastructures de transport et aux réseaux de communication ont compliqué les opérations d'intervention d'urgence. {centres-total} centres d'évacuation offrent un hébergement temporaire, mais les {displaced-total} personnes déplacées et les communautés touchées dans leur ensemble ont toujours besoin de nourriture, d'eau potable, d'installations d'assainissement et de soins de santé.",
+      "reg-1": "L'impact varie considérablement d'une région à l'autre. Les Visayas orientales concentrent la plus grande part de la population touchée, bien que les estimations pour cette région diffèrent selon les sources.",
+      "reg-ev": "**Visayas orientales.** Région la plus durement touchée, avec d'importants dommages aux habitations et aux infrastructures causés par les inondations côtières et les vents violents. L'estimation de travail provisoire est de {ev-affected} personnes touchées. {ev-displaced} personnes sont déplacées, {ev-houses} maisons sont endommagées et {ev-centres} centres d'évacuation sont ouverts. L'accès à l'eau potable est perturbé. Les besoins prioritaires sont les abris d'urgence, l'eau potable, l'alimentation et les soins de santé.",
+      "reg-bic": "**Bicol.** Des inondations et des glissements de terrain généralisés ont touché {bic-affected} personnes et en ont déplacé {bic-displaced}, avec des dommages agricoles et une perturbation des moyens d'existence. {bic-houses} maisons sont endommagées et {bic-centres} centres d'évacuation sont ouverts. Plusieurs communautés restent difficiles d'accès et les évaluations des dommages subis par les établissements de santé sont incomplètes. Les besoins prioritaires sont l'alimentation, les soins de santé, les abris et l'assainissement.",
+      "reg-cl": "**Luzon central.** Les inondations dans les zones basses ont touché {cl-affected} personnes et en ont temporairement déplacé {cl-displaced}, endommageant des terres agricoles et {cl-houses} maisons et perturbant les services essentiels. {cl-centres} centres d'évacuation sont ouverts. Les besoins prioritaires sont l'assistance alimentaire, l'eau potable et le soutien aux moyens d'existence.",
+      "h-shelter": "Abris d'urgence et hébergement temporaire",
+      "need-shelter": "Avec {houses-total} maisons endommagées et {displaced-total} personnes déplacées, les abris d'urgence, l'hébergement temporaire et les articles non alimentaires constituent une priorité immédiate.",
+      "h-food": "Assistance alimentaire et soutien nutritionnel",
+      "need-food": "Les dommages aux terres agricoles, conjugués à la perturbation de la pêche et des marchés, laissent présager des besoins accrus en assistance alimentaire et en soutien nutritionnel. Les besoins alimentaires consécutifs à la catastrophe n'ont pas encore été évalués.",
+      "h-water": "Eau potable et assainissement",
+      "need-wash": "L'accès à l'eau potable est perturbé, en particulier dans les Visayas orientales. Les installations d'assainissement des centres d'évacuation et des communautés inondées nécessitent un soutien urgent afin de réduire le risque de maladies d'origine hydrique.",
+      "h-health": "Soins de santé d'urgence et fournitures médicales",
+      "need-health": "Les communautés touchées ont besoin de soins de santé d'urgence et de fournitures médicales. Les données sur les dommages subis par les établissements de santé au Bicol ne sont {bic-health} ; l'ampleur réelle de la perturbation des services de santé reste donc inconnue.",
+      "h-protection": "Protection des populations vulnérables",
+      "need-protection": "Les enfants, les personnes âgées, les personnes handicapées et les femmes hébergés dans des centres d'évacuation surpeuplés sont exposés à des risques de protection accrus.",
+      "h-access": "Rétablissement des services essentiels et de l'accès humanitaire",
+      "need-access": "Des routes inondées, des ponts endommagés et des réseaux de communication perturbés limitent l'accès à plusieurs communautés isolées. Le rétablissement de l'accès et des services essentiels est nécessaire pour atteindre ces communautés et achever les évaluations.",
+      "gap-1": "Les limites suivantes ont été relevées lors de la préparation de cette note. Elles restent visibles dans la version approuvée afin que le comité de décision puisse apprécier les éléments de preuve en conséquence.",
+      "gap-method": "**Méthode.** Les chiffres sont présentés tels que publiés par chaque source. Lorsque les sources divergent, les deux chiffres sont indiqués et l'estimation de travail est précisée ; lorsque les données manquent, aucune estimation n'est faite. Cette note présente uniquement des éléments de preuve et ne contient aucune recommandation de financement."
+    },
+    "kpis": {
+      "total-affected": {
+        "label": "Personnes touchées",
+        "sub": "Provisoire · sources divergentes pour les Visayas orientales"
+      },
+      "displaced-total": {
+        "label": "Personnes déplacées",
+        "sub": "Dans et hors des centres d'évacuation"
+      },
+      "houses-total": {
+        "label": "Maisons endommagées",
+        "sub": "Partiellement ou totalement"
+      },
+      "centres-total": {
+        "label": "Centres d'évacuation ouverts",
+        "sub": "Dans 3 régions"
+      }
+    },
+    "timeline": [
+      "PAGASA émet des signaux de vent de cyclone tropical pour les Visayas orientales et le Bicol",
+      "Atterrissage sur le Samar oriental ; le système traverse le Bicol pendant la nuit",
+      "Inondations dans le Luzon central ; publication des rapports du NDRRMC, du DSWD DROMIC et d'ACAPS ; émission de l'alerte du membre",
+      "Publication de la mise à jour d'OCHA, de l'évaluation de l'UNICEF et de l'instantané de l'OIM ; préparation de la note d'information"
+    ]
+  },
+  "claims": {
+    "total-affected": {
+      "label": "Personnes touchées dans les trois régions",
+      "geography": "National",
+      "assessment": "Total gouvernemental établi à partir de l'estimation de travail provisoire de 420 000 pour les Visayas orientales. OCHA fait état de 445 000 pour cette région ; cette autre estimation n'a pas été intégrée au total national."
+    },
+    "regions": {
+      "label": "Régions touchées",
+      "geography": "Visayas orientales, Bicol et Luzon central",
+      "assessment": "Toutes les sources décrivent les trois mêmes régions. Aucune autre région ne signale d'impact significatif dans le jeu de données d'exemple.",
+      "value": "trois"
+    },
+    "displaced-total": {
+      "label": "Personnes déplacées",
+      "geography": "National",
+      "assessment": "Chiffre national du DSWD DROMIC. La ventilation régionale (65 000 + 40 000 + 20 000) correspond au total déclaré."
+    },
+    "houses-total": {
+      "label": "Maisons partiellement ou totalement endommagées",
+      "geography": "National",
+      "assessment": "Chiffre gouvernemental. La ventilation régionale (16 000 + 10 500 + 6 000) correspond au total déclaré."
+    },
+    "centres-total": {
+      "label": "Centres d'évacuation ouverts",
+      "geography": "National",
+      "assessment": "Chiffre du DSWD DROMIC. La ventilation régionale (150 + 110 + 60) correspond au total déclaré."
+    },
+    "food-insecure": {
+      "label": "Information la plus récente sur la sécurité alimentaire",
+      "geography": "Visayas orientales, Bicol et Luzon central",
+      "assessment": "La seule évaluation de la sécurité alimentaire du jeu de données d'exemple a été publiée par le PAM le 20 octobre 2026, avant le typhon. Elle est présentée avec sa date afin de ne pas être confondue avec la situation après la catastrophe, et aucun chiffre n'en est tiré.",
+      "value": "évaluation antérieure à la crise"
+    },
+    "ev-affected": {
+      "label": "Personnes touchées, Visayas orientales",
+      "geography": "Visayas orientales",
+      "assessment": "Deux sources crédibles font état de chiffres différents. Le chiffre de 420 000 du NDRRMC est utilisé comme estimation de travail provisoire pour les totaux régionaux et national. L'estimation de 445 000 d'OCHA est présentée à titre de comparaison mais n'a pas été intégrée.",
+      "conflictNote": "La note retient le chiffre de 420 000 du NDRRMC comme estimation de travail provisoire. L'autre estimation n'a pas été intégrée au total national."
+    },
+    "bic-affected": {
+      "label": "Personnes touchées, Bicol",
+      "geography": "Bicol",
+      "assessment": "Le DSWD DROMIC et le NDRRMC font état du même chiffre."
+    },
+    "cl-affected": {
+      "label": "Personnes touchées, Luzon central",
+      "geography": "Luzon central",
+      "assessment": "Chiffre concordant entre l'évaluation régionale du NDRRMC et le rapport de situation national."
+    },
+    "ev-displaced": {
+      "label": "Personnes déplacées, Visayas orientales",
+      "geography": "Visayas orientales",
+      "assessment": "Chiffre régional du DSWD DROMIC, confirmé par le suivi des déplacements de l'OIM dans les Visayas orientales."
+    },
+    "bic-displaced": {
+      "label": "Personnes déplacées, Bicol",
+      "geography": "Bicol",
+      "assessment": "Ventilation régionale gouvernementale. Les trois chiffres régionaux correspondent au total national déclaré."
+    },
+    "cl-displaced": {
+      "label": "Personnes déplacées, Luzon central",
+      "geography": "Luzon central",
+      "assessment": "Ventilation régionale gouvernementale. Les trois chiffres régionaux correspondent au total national déclaré."
+    },
+    "ev-houses": {
+      "label": "Maisons endommagées, Visayas orientales",
+      "geography": "Visayas orientales",
+      "assessment": "Ventilation régionale gouvernementale. Les trois chiffres régionaux correspondent au total national déclaré."
+    },
+    "bic-houses": {
+      "label": "Maisons endommagées, Bicol",
+      "geography": "Bicol",
+      "assessment": "Ventilation régionale gouvernementale. Les trois chiffres régionaux correspondent au total national déclaré."
+    },
+    "cl-houses": {
+      "label": "Maisons endommagées, Luzon central",
+      "geography": "Luzon central",
+      "assessment": "Ventilation régionale gouvernementale. Les trois chiffres régionaux correspondent au total national déclaré."
+    },
+    "ev-centres": {
+      "label": "Centres d'évacuation ouverts, Visayas orientales",
+      "geography": "Visayas orientales",
+      "assessment": "Ventilation régionale gouvernementale. Les trois chiffres régionaux correspondent au total national déclaré."
+    },
+    "bic-centres": {
+      "label": "Centres d'évacuation ouverts, Bicol",
+      "geography": "Bicol",
+      "assessment": "Ventilation régionale gouvernementale. Les trois chiffres régionaux correspondent au total national déclaré."
+    },
+    "cl-centres": {
+      "label": "Centres d'évacuation ouverts, Luzon central",
+      "geography": "Luzon central",
+      "assessment": "Ventilation régionale gouvernementale. Les trois chiffres régionaux correspondent au total national déclaré."
+    },
+    "bic-health": {
+      "label": "Dommages aux établissements de santé, Bicol",
+      "geography": "Bicol",
+      "assessment": "Les évaluations sont incomplètes en raison de restrictions d'accès. La note n'estime aucun chiffre et n'extrapole pas à partir d'autres régions.",
+      "value": "pas encore disponibles"
+    }
+  },
+  "notices": {
+    "N-EV-AFFECTED": {
+      "title": "Estimations divergentes de la population touchée — Visayas orientales",
+      "body": "Les sources disponibles font état d'estimations différentes de la population touchée dans les Visayas orientales, allant de 420 000 à 445 000 personnes. Une vérification complémentaire est recommandée. Le chiffre de 420 000 du NDRRMC est utilisé comme estimation de travail provisoire ; l'estimation de 445 000 d'OCHA n'a pas été intégrée au total national de 850 000.",
+      "recommendation": "Demander au NDRRMC la ventilation par municipalité et à OCHA la méthode d'évaluation des partenaires avant toute révision des totaux."
+    },
+    "N-FOOD": {
+      "title": "Évaluation de la sécurité alimentaire antérieure à la crise (20 octobre 2026)",
+      "body": "L'évaluation de la sécurité alimentaire disponible est antérieure à la crise actuelle et peut ne pas refléter fidèlement la situation après la catastrophe. L'insécurité alimentaire a probablement augmenté à la suite des pertes de récoltes, de moyens d'existence et de marchés.",
+      "recommendation": "À considérer uniquement comme contexte antérieur à la crise. Solliciter une évaluation rapide de la sécurité alimentaire post-catastrophe auprès du PAM ou du cluster sécurité alimentaire."
+    },
+    "N-BICOL-HEALTH": {
+      "title": "Évaluations incomplètes des infrastructures de santé — Bicol",
+      "body": "Les évaluations des dommages aux infrastructures de santé restent incomplètes dans plusieurs communautés touchées. Une vérification complémentaire sur le terrain est nécessaire. En raison des restrictions d'accès humanitaire dans certaines parties du Bicol, la perturbation des services de santé ne peut pas encore y être quantifiée.",
+      "recommendation": "Assurer le suivi avec le cluster santé et l'UNICEF dès que l'accès aux municipalités touchées sera rétabli."
+    }
+  },
+  "evidence": {
+    "PH-001": {
+      "metric": "Personnes touchées (total national)",
+      "geography": "National",
+      "location": "p. 1 · Synthèse de la population touchée",
+      "note": "Le total national retient le chiffre régional de 420 000 du NDRRMC pour les Visayas orientales.",
+      "excerpt": "Au total, [[850 000 personnes]] ont été touchées dans trois régions : Visayas orientales 420 000, Bicol 280 000 et Luzon central 150 000."
+    },
+    "PH-002": {
+      "metric": "Personnes déplacées (total national)",
+      "geography": "National",
+      "location": "p. 1 · Situation de la population déplacée",
+      "excerpt": "Au total, [[125 000 personnes]] sont actuellement déplacées, dans et hors des centres d'évacuation, dans les trois régions touchées."
+    },
+    "PH-003": {
+      "metric": "Maisons endommagées (total national)",
+      "geography": "National",
+      "location": "p. 1 · Logement",
+      "excerpt": "Au total, [[32 500 maisons]] ont été signalées comme partiellement ou totalement endommagées."
+    },
+    "PH-004": {
+      "metric": "Centres d'évacuation ouverts (total national)",
+      "geography": "National",
+      "location": "p. 1 · Centres d'évacuation",
+      "excerpt": "[[320 centres d'évacuation]] sont actuellement ouverts et offrent un hébergement temporaire et une assistance d'urgence aux familles déplacées."
+    },
+    "PH-005": {
+      "metric": "Personnes touchées",
+      "geography": "Visayas orientales",
+      "location": "p. 2 · Tableau 1, Population touchée par région",
+      "note": "Compilé à partir des rapports municipaux. Plusieurs municipalités côtières n'avaient pas encore transmis leurs données au moment de la publication.",
+      "excerpt": "Visayas orientales (Région VIII) : [[420 000 personnes]] touchées, le chiffre le plus élevé des trois régions, avec d'importants dommages dans les municipalités côtières."
+    },
+    "PH-006": {
+      "metric": "Personnes touchées",
+      "geography": "Visayas orientales",
+      "location": "p. 2 · Aperçu régional",
+      "note": "OCHA précise que cette estimation inclut des évaluations de partenaires qui ne sont pas encore prises en compte dans le total gouvernemental.",
+      "excerpt": "Les évaluations rapides menées par les partenaires dans les municipalités côtières indiquent qu'environ [[445 000 personnes]] ont été touchées dans les Visayas orientales."
+    },
+    "PH-007": {
+      "metric": "Personnes touchées",
+      "geography": "Bicol",
+      "location": "p. 1 · Population touchée",
+      "excerpt": "Dans la région de Bicol (Région V), [[280 000 personnes]] ont été touchées par les inondations et les glissements de terrain."
+    },
+    "PH-008": {
+      "metric": "Personnes touchées",
+      "geography": "Luzon central",
+      "location": "p. 3 · Tableau 1, Population touchée par région",
+      "excerpt": "Luzon central (Région III) : [[150 000 personnes]] touchées, principalement dans les zones basses exposées aux crues des rivières."
+    },
+    "PH-009": {
+      "metric": "Information sur la sécurité alimentaire avant la crise",
+      "geography": "Visayas orientales, Bicol et Luzon central",
+      "location": "p. 2 · Principales conclusions",
+      "note": "Évaluation publiée le 20 octobre 2026, avant le typhon. Aucune évaluation de la sécurité alimentaire post-catastrophe n'a été trouvée dans le jeu de données d'exemple.",
+      "value": "Évaluation antérieure à la crise",
+      "excerpt": "Cette évaluation décrit [[la situation de la sécurité alimentaire avant la crise]] dans les Visayas orientales, le Bicol et le Luzon central, sur la base d'enquêtes auprès des ménages et d'un suivi des marchés réalisés en septembre 2026."
+    },
+    "PH-010": {
+      "metric": "Évaluation des dommages aux établissements de santé",
+      "geography": "Bicol",
+      "location": "p. 3 · Santé",
+      "value": "Incomplète",
+      "excerpt": "Les évaluations des dommages aux établissements de santé du Bicol [[restent incomplètes]], plusieurs communautés touchées étant inaccessibles en raison de glissements de terrain et de ponts endommagés."
+    },
+    "PH-011": {
+      "metric": "Personnes déplacées, par région",
+      "geography": "Visayas orientales, Bicol et Luzon central",
+      "location": "p. 2 · Tableau 2, Personnes déplacées par région",
+      "excerpt": "Personnes déplacées par région : [[Visayas orientales 65 000 ; Bicol 40 000 ; Luzon central 20 000]]."
+    },
+    "PH-012": {
+      "metric": "Personnes déplacées",
+      "geography": "Visayas orientales",
+      "location": "p. 1 · Chiffres clés",
+      "excerpt": "Les équipes de suivi des déplacements ont recensé environ [[65 000 personnes]] déplacées dans les Visayas orientales, la plupart hébergées dans des écoles et des salles communautaires."
+    },
+    "PH-013": {
+      "metric": "Maisons endommagées, par région",
+      "geography": "Visayas orientales, Bicol et Luzon central",
+      "location": "p. 2 · Tableau 1, Dommages aux logements par région",
+      "excerpt": "Maisons endommagées par région : [[Visayas orientales 16 000 ; Bicol 10 500 ; Luzon central 6 000]]."
+    },
+    "PH-014": {
+      "metric": "Centres d'évacuation ouverts, par région",
+      "geography": "Visayas orientales, Bicol et Luzon central",
+      "location": "p. 2 · Tableau 1, Centres d'évacuation par région",
+      "excerpt": "Centres d'évacuation ouverts par région : [[Visayas orientales 150 ; Bicol 110 ; Luzon central 60]]."
+    },
+    "PH-015": {
+      "metric": "Régions sur la trajectoire du cyclone",
+      "geography": "Visayas orientales, Bicol et Luzon central",
+      "location": "p. 1 · Trajectoire et intensité",
+      "value": "Visayas orientales, Bicol et Luzon central",
+      "excerpt": "Après avoir touché terre sur le Samar oriental, le cyclone tropical [[a traversé les Visayas orientales, le Bicol et le Luzon central]], provoquant des vents destructeurs, des pluies intenses et une onde de tempête dans les zones côtières."
+    },
+    "PH-016": {
+      "metric": "État des établissements de santé",
+      "geography": "Bicol",
+      "location": "p. 3 · Lacunes d'information",
+      "value": "Non disponible",
+      "excerpt": "Les informations sur les dommages aux infrastructures de santé du Bicol [[ne sont pas encore disponibles]] pour plusieurs communautés touchées."
+    },
+    "PH-017": {
+      "metric": "Personnes touchées (selon l'alerte)",
+      "geography": "Visayas orientales, Bicol et Luzon central",
+      "location": "Section 2 · Ampleur de la crise",
+      "note": "Le chiffre de l'alerte correspond au total national du NDRRMC publié le même jour.",
+      "excerpt": "Selon des évaluations préliminaires à titre indicatif, environ [[850 000 personnes]] ont été touchées, dont quelque 125 000 déplacées hors de leur domicile. Environ 32 500 maisons ont été endommagées, et 320 centres d'évacuation offrent un hébergement temporaire et une assistance d'urgence."
+    },
+    "PH-018": {
+      "metric": "Personnes touchées (total national, tel que cité)",
+      "geography": "National",
+      "location": "p. 1 · Aperçu de la situation",
+      "note": "OCHA attribue le chiffre national au NDRRMC ; il ne s'agit donc pas d'une confirmation indépendante.",
+      "excerpt": "Le gouvernement fait état de [[850 000 personnes]] touchées à l'échelle nationale. Les estimations des partenaires pour les Visayas orientales sont plus élevées et ne sont pas encore prises en compte dans le total gouvernemental."
+    }
+  },
+  "sources": {
+    "S-ALERT": {
+      "kind": "Alerte d'un membre",
+      "coverage": "Visayas orientales, Bicol et Luzon central",
+      "title": "Urgence liée à un violent typhon aux Philippines — Alerte de crise",
+      "summary": "Un violent cyclone tropical a frappé plusieurs régions des Philippines, provoquant des vents destructeurs, des pluies intenses, des inondations généralisées et des glissements de terrain. Les Visayas orientales, le Bicol et le Luzon central ont subi d'importants dommages aux bâtiments résidentiels, aux infrastructures publiques, aux terres agricoles et aux services essentiels.",
+      "continuation": [
+        "Les communautés touchées ont des besoins humanitaires urgents, notamment en abris d'urgence, en assistance alimentaire, en eau potable, en assainissement et en soins de santé essentiels.",
+        "Des routes inondées, des ponts endommagés et des réseaux de communication perturbés limitent l'accès humanitaire à plusieurs communautés isolées.",
+        "Des évaluations complémentaires sont nécessaires pour établir l'étendue réelle des dommages aux infrastructures, de la perturbation des services de santé et des besoins humanitaires dans les zones inaccessibles."
+      ],
+      "org": "Visayas Community Response Network (organisation membre fictive)",
+      "orgShort": "Alerte membre"
+    },
+    "S-NDRRMC-SR": {
+      "kind": "Gouvernement",
+      "coverage": "National (Visayas orientales, Bicol et Luzon central)",
+      "title": "Exemple de rapport de situation sur la catastrophe — Violent cyclone tropical (15 décembre 2026)",
+      "summary": "Chiffres provisoires consolidés transmis par les conseils régionaux de réduction et de gestion des risques de catastrophe au 15 décembre 2026 à 18 h (heure des Philippines). Ces chiffres sont susceptibles d'être validés à mesure que l'accès aux municipalités touchées s'améliore."
+    },
+    "S-NDRRMC-IDA": {
+      "kind": "Gouvernement",
+      "coverage": "National (Visayas orientales, Bicol et Luzon central)",
+      "title": "Exemple d'évaluation des dommages aux infrastructures — Violent cyclone tropical",
+      "summary": "Évaluation préliminaire des dommages aux logements, à l'agriculture et aux infrastructures publiques, compilée à partir des rapports régionaux et provinciaux."
+    },
+    "S-NDRRMC-RA": {
+      "kind": "Gouvernement",
+      "coverage": "Visayas orientales (Région VIII) et Luzon central (Région III)",
+      "title": "Exemple d'évaluation régionale — Visayas orientales et Luzon central",
+      "summary": "Ventilation régionale des populations touchées transmise par les bureaux régionaux de l'Office de la protection civile pour les Visayas orientales et le Luzon central."
+    },
+    "S-DROMIC-DISP": {
+      "kind": "Gouvernement",
+      "coverage": "National (Visayas orientales, Bicol et Luzon central)",
+      "title": "Exemple de rapport sur les déplacements — Violent cyclone tropical",
+      "summary": "Familles et personnes déplacées dans et hors des centres d'évacuation, selon les bureaux de terrain du DSWD au 15 décembre 2026 à 18 h (heure des Philippines)."
+    },
+    "S-DROMIC-EC": {
+      "kind": "Gouvernement",
+      "coverage": "National (Visayas orientales, Bicol et Luzon central)",
+      "title": "Exemple de rapport sur les centres d'évacuation — Violent cyclone tropical",
+      "summary": "Nombre de centres d'évacuation actuellement ouverts qui offrent un hébergement temporaire et une assistance, par région."
+    },
+    "S-DROMIC-RA": {
+      "kind": "Gouvernement",
+      "coverage": "Bicol (Région V)",
+      "title": "Exemple d'évaluation régionale — Région de Bicol",
+      "summary": "Chiffres relatifs à la population touchée et à l'assistance transmis par le bureau de terrain du DSWD pour la région de Bicol."
+    },
+    "S-OCHA": {
+      "kind": "Agence des Nations Unies",
+      "coverage": "Visayas orientales, Bicol et Luzon central",
+      "title": "Exemple de mise à jour de la situation humanitaire — Violent typhon aux Philippines",
+      "summary": "Aperçu de l'impact humanitaire et de la réponse à la suite du violent cyclone tropical, fondé sur les données gouvernementales et les évaluations rapides des partenaires humanitaires."
+    },
+    "S-IOM": {
+      "kind": "Agence des Nations Unies",
+      "coverage": "Visayas orientales (Région VIII)",
+      "title": "Exemple d'instantané du suivi des déplacements — Visayas orientales",
+      "summary": "Premier cycle de suivi des déplacements dans les municipalités accessibles des Visayas orientales, à partir d'entretiens avec des informateurs clés dans les centres d'évacuation, les 15 et 16 décembre 2026."
+    },
+    "S-WFP": {
+      "kind": "Agence des Nations Unies",
+      "coverage": "Visayas orientales, Bicol et Luzon central",
+      "title": "Exemple d'évaluation de la sécurité alimentaire — Visayas orientales, Bicol et Luzon central",
+      "summary": "Évaluation de la sécurité alimentaire réalisée avant le pic de la saison des typhons, sur la base d'enquêtes auprès des ménages et d'un suivi des marchés menés en septembre 2026."
+    },
+    "S-UNICEF": {
+      "kind": "Agence des Nations Unies",
+      "coverage": "Visayas orientales, Bicol et Luzon central",
+      "title": "Exemple d'évaluation humanitaire — Violent typhon aux Philippines",
+      "summary": "Évaluation initiale de la situation des enfants et des familles, axée sur la santé, l'eau, l'assainissement et l'hygiène, ainsi que la protection de l'enfance."
+    },
+    "S-ACAPS": {
+      "kind": "Analyse indépendante",
+      "coverage": "Visayas orientales, Bicol et Luzon central",
+      "title": "Exemple de note d'information — Philippines : violent cyclone tropical",
+      "summary": "Aperçu du cyclone, de l'impact humanitaire prévu, des contraintes d'accès et des principales lacunes d'information, sur la base des données secondaires disponibles au 15 décembre 2026."
+    },
+    "S-PAGASA": {
+      "kind": "Gouvernement",
+      "coverage": "Visayas orientales, Bicol et Luzon central",
+      "title": "Exemple de bulletin de cyclone tropical — Bulletin final",
+      "summary": "Bulletin final résumant la trajectoire, l'intensité et les précipitations observées du cyclone tropical lors de son passage sur les Visayas orientales, le Bicol et le Luzon central."
+    }
+  },
+  "research": {
+    "stages": {
+      "analyse": {
+        "title": "Analyse de l'alerte de crise",
+        "detail": "Extraction du type de crise, de la localisation, de l'ampleur et des besoins exprimés"
+      },
+      "regions": {
+        "title": "Identification des zones géographiques touchées",
+        "detail": "Détermination des régions, provinces et limites administratives"
+      },
+      "gather": {
+        "title": "Collecte d'informations humanitaires",
+        "detail": "Rassemblement des rapports de situation, évaluations et données de référence"
+      },
+      "cross": {
+        "title": "Recoupement des sources de données fiables",
+        "detail": "Comparaison des chiffres entre organisations, dates et zones géographiques"
+      },
+      "detect": {
+        "title": "Détection des informations contradictoires ou manquantes",
+        "detail": "Signalement des écarts, des données de référence obsolètes et des lacunes de couverture"
+      },
+      "compile": {
+        "title": "Compilation des éléments de preuve et des références",
+        "detail": "Rattachement de chaque chiffre à sa fiche de preuve"
+      },
+      "generate": {
+        "title": "Rédaction de la note d'information humanitaire",
+        "detail": "Structuration des sections pour le comité de décision"
+      }
+    }
+  },
+  "highlights": {
+    "three regions": "trois régions",
+    "125,000 displaced": "125 000 déplacées"
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "regions": {
+    "Eastern Visayas": "Eastern Visayas",
+    "Bicol": "Bicol",
+    "Central Luzon": "Central Luzon"
+  },
+  "alert": {
+    "fileName": "Sample_Crisis_Alert_Philippines_Typhoon.pdf",
+    "fileSize": "6 KB",
+    "submittedBy": "Visayas Community Response Network",
+    "submittedByNote": "fictional member agency",
+    "crisisType": "Tropical cyclone",
+    "secondaryHazards": "Flooding and landslides",
+    "severity": "High",
+    "country": "Philippines",
+    "regions": [
+      "Eastern Visayas",
+      "Bicol",
+      "Central Luzon"
+    ],
+    "needs": [
+      "Emergency shelter",
+      "Food",
+      "Clean water",
+      "Sanitation",
+      "Healthcare"
+    ],
+    "alertDate": "15 December 2026",
+    "summary": "A severe tropical cyclone has brought destructive winds, intense rainfall, flooding and landslides to Eastern Visayas, Bicol and Central Luzon. Flooded roads, damaged bridges and disrupted communications are limiting access to several remote communities."
+  },
+  "briefing": {
+    "title": "Philippines Severe Typhoon Emergency",
+    "subtitle": "Eastern Visayas, Bicol and Central Luzon",
+    "sections": {
+      "summary": "Executive Summary",
+      "pre-crisis": "Pre-Crisis Situation",
+      "national": "National Impact",
+      "regional": "Regional Impact",
+      "needs": "Priority Humanitarian Needs",
+      "gaps": "Data Gaps & Uncertainties"
+    },
+    "blocks": {
+      "sum-1": "A severe tropical cyclone has caused widespread humanitarian disruption across Eastern Visayas, Bicol and Central Luzon in the Philippines, bringing destructive winds, intense rainfall, widespread flooding and landslides.",
+      "sum-2": "Preliminary illustrative assessments estimate that {total-affected} people have been affected across {regions} regions, including {displaced-total} displaced individuals. Approximately {houses-total} houses have sustained damage, and {centres-total} evacuation centres are supporting affected communities. Sources differ on the scale of impact in Eastern Visayas; the national total uses the provisional working estimate for that region.",
+      "sum-3": "Emergency shelter, food assistance, safe drinking water, sanitation and healthcare remain the primary humanitarian priorities. Flooded roads, damaged bridges and disrupted communication networks are limiting humanitarian access to several remote communities.",
+      "pre-1": "Before the cyclone, several vulnerable communities were already exposed to recurring seasonal flooding, livelihood insecurity and limited access to essential services. Coastal and rural populations were particularly vulnerable due to their dependence on agriculture, fisheries and local infrastructure.",
+      "pre-2": "Food insecurity was already a concern in parts of the affected regions. The most recent food security information is a WFP {food-insecure} published on 20 October 2026. It predates the typhoon and does not reflect post-disaster conditions.",
+      "pre-3": "The cyclone has intensified these existing vulnerabilities, increasing humanitarian needs and placing additional pressure on local response systems.",
+      "nat-1": "The cyclone has caused significant population displacement, housing damage, agricultural losses and disruption to essential services across the affected regions. Approximately {houses-total} houses have sustained damage to date.",
+      "nat-2": "Damage to transport infrastructure and communication networks has complicated emergency response operations. {centres-total} evacuation centres are providing temporary accommodation, but the {displaced-total} displaced people and wider affected communities continue to require food, safe drinking water, sanitation facilities and healthcare assistance.",
+      "reg-1": "Impact varies considerably between regions. Eastern Visayas accounts for the largest share of the affected population, although estimates for the region differ between sources.",
+      "reg-ev": "**Eastern Visayas.** The most severely affected region, with extensive residential and infrastructure damage from coastal flooding and strong winds. The provisional working estimate is {ev-affected} people affected. {ev-displaced} people are displaced, {ev-houses} houses are damaged and {ev-centres} evacuation centres are open. Access to safe drinking water is disrupted. Priority needs are emergency shelter, clean water, food and healthcare.",
+      "reg-bic": "**Bicol.** Widespread flooding and landslides have affected {bic-affected} people and displaced {bic-displaced}, with agricultural damage and livelihood disruption. {bic-houses} houses are damaged and {bic-centres} evacuation centres are open. Several communities remain difficult to access, and healthcare facility damage assessments are incomplete. Priority needs are food, healthcare, shelter and sanitation.",
+      "reg-cl": "**Central Luzon.** Flooding in low-lying communities has affected {cl-affected} people and temporarily displaced {cl-displaced}, damaging agricultural land and {cl-houses} houses and disrupting essential services. {cl-centres} evacuation centres are open. Priority needs are food assistance, clean water and livelihood support.",
+      "h-shelter": "Emergency shelter and temporary accommodation",
+      "need-shelter": "With {houses-total} houses damaged and {displaced-total} people displaced, emergency shelter, temporary accommodation and non-food items are an immediate priority.",
+      "h-food": "Food assistance and nutritional support",
+      "need-food": "Damage to agricultural land, together with disrupted fisheries and markets, points to increased need for food assistance and nutritional support. Post-disaster food needs have not yet been assessed.",
+      "h-water": "Safe drinking water and sanitation",
+      "need-wash": "Access to safe drinking water is disrupted, particularly in Eastern Visayas. Sanitation facilities in evacuation centres and flooded communities require urgent support to reduce the risk of waterborne disease.",
+      "h-health": "Emergency healthcare and medical supplies",
+      "need-health": "Affected communities require emergency healthcare and medical supplies. Health facility damage in Bicol is {bic-health}, so the full extent of health service disruption is unknown.",
+      "h-protection": "Protection of vulnerable populations",
+      "need-protection": "Children, older people, persons with disabilities and women in crowded evacuation centres face heightened protection risks.",
+      "h-access": "Restoration of essential services and humanitarian access",
+      "need-access": "Flooded roads, damaged bridges and disrupted communication networks limit access to several remote communities. Restoring access and essential services is needed to reach remote communities and complete assessments.",
+      "gap-1": "The following limitations were identified while preparing this briefing. They remain visible in the approved version so that the decision-making panel can weigh the evidence accordingly.",
+      "gap-method": "**Method.** Figures are reported as published by each source. Where sources disagree, both figures are shown and the working estimate is stated; where data is missing, no estimate is made. This briefing presents evidence only and contains no funding recommendation."
+    },
+    "kpis": {
+      "total-affected": {
+        "label": "People affected",
+        "sub": "Provisional · sources differ for Eastern Visayas"
+      },
+      "displaced-total": {
+        "label": "People displaced",
+        "sub": "Inside and outside evacuation centres"
+      },
+      "houses-total": {
+        "label": "Houses damaged",
+        "sub": "Partially or totally"
+      },
+      "centres-total": {
+        "label": "Evacuation centres open",
+        "sub": "Across 3 regions"
+      }
+    },
+    "timeline": [
+      "PAGASA raises tropical cyclone wind signals for Eastern Visayas and Bicol",
+      "Landfall over Eastern Samar; system crosses Bicol overnight",
+      "Flooding in Central Luzon; NDRRMC, DSWD DROMIC and ACAPS reports published; member alert issued",
+      "UN OCHA situation update, UNICEF assessment and IOM snapshot published; briefing note prepared"
+    ]
+  },
+  "claims": {
+    "total-affected": {
+      "label": "People affected across the three regions",
+      "geography": "National",
+      "assessment": "Government total built from the provisional working estimate of 420,000 for Eastern Visayas. UN OCHA reports 445,000 for that region; this alternative estimate has not been incorporated into the national total."
+    },
+    "regions": {
+      "label": "Regions affected",
+      "geography": "Eastern Visayas, Bicol & Central Luzon",
+      "assessment": "All sources describe the same three regions. No other region reports significant impact in the sample dataset.",
+      "value": "three"
+    },
+    "displaced-total": {
+      "label": "People displaced",
+      "geography": "National",
+      "assessment": "DSWD DROMIC national figure. The regional breakdown (65,000 + 40,000 + 20,000) sums to the reported total."
+    },
+    "houses-total": {
+      "label": "Houses partially or totally damaged",
+      "geography": "National",
+      "assessment": "Government figure. The regional breakdown (16,000 + 10,500 + 6,000) sums to the reported total."
+    },
+    "centres-total": {
+      "label": "Evacuation centres open",
+      "geography": "National",
+      "assessment": "DSWD DROMIC figure. The regional breakdown (150 + 110 + 60) sums to the reported total."
+    },
+    "food-insecure": {
+      "label": "Most recent food security information",
+      "geography": "Eastern Visayas, Bicol & Central Luzon",
+      "assessment": "The only food security assessment in the sample dataset was published by WFP on 20 October 2026, before the typhoon. It is shown with its date so it is not mistaken for post-disaster conditions, and no figures are taken from it.",
+      "value": "pre-crisis assessment"
+    },
+    "ev-affected": {
+      "label": "People affected, Eastern Visayas",
+      "geography": "Eastern Visayas",
+      "assessment": "Two credible sources report different figures. The NDRRMC figure of 420,000 is used as the provisional working estimate for regional and national totals. The UN OCHA estimate of 445,000 is shown for comparison but has not been incorporated.",
+      "conflictNote": "The briefing uses the NDRRMC figure of 420,000 as the provisional working estimate. The alternative estimate has not been incorporated into the national total."
+    },
+    "bic-affected": {
+      "label": "People affected, Bicol",
+      "geography": "Bicol",
+      "assessment": "DSWD DROMIC and NDRRMC report the same figure."
+    },
+    "cl-affected": {
+      "label": "People affected, Central Luzon",
+      "geography": "Central Luzon",
+      "assessment": "Consistent between the NDRRMC regional assessment and the national situation report."
+    },
+    "ev-displaced": {
+      "label": "People displaced, Eastern Visayas",
+      "geography": "Eastern Visayas",
+      "assessment": "DSWD DROMIC regional figure, matched by IOM displacement tracking in Eastern Visayas."
+    },
+    "bic-displaced": {
+      "label": "People displaced, Bicol",
+      "geography": "Bicol",
+      "assessment": "Government regional breakdown. The three regional figures sum to the reported national total."
+    },
+    "cl-displaced": {
+      "label": "People displaced, Central Luzon",
+      "geography": "Central Luzon",
+      "assessment": "Government regional breakdown. The three regional figures sum to the reported national total."
+    },
+    "ev-houses": {
+      "label": "Houses damaged, Eastern Visayas",
+      "geography": "Eastern Visayas",
+      "assessment": "Government regional breakdown. The three regional figures sum to the reported national total."
+    },
+    "bic-houses": {
+      "label": "Houses damaged, Bicol",
+      "geography": "Bicol",
+      "assessment": "Government regional breakdown. The three regional figures sum to the reported national total."
+    },
+    "cl-houses": {
+      "label": "Houses damaged, Central Luzon",
+      "geography": "Central Luzon",
+      "assessment": "Government regional breakdown. The three regional figures sum to the reported national total."
+    },
+    "ev-centres": {
+      "label": "Evacuation centres open, Eastern Visayas",
+      "geography": "Eastern Visayas",
+      "assessment": "Government regional breakdown. The three regional figures sum to the reported national total."
+    },
+    "bic-centres": {
+      "label": "Evacuation centres open, Bicol",
+      "geography": "Bicol",
+      "assessment": "Government regional breakdown. The three regional figures sum to the reported national total."
+    },
+    "cl-centres": {
+      "label": "Evacuation centres open, Central Luzon",
+      "geography": "Central Luzon",
+      "assessment": "Government regional breakdown. The three regional figures sum to the reported national total."
+    },
+    "bic-health": {
+      "label": "Health facility damage, Bicol",
+      "geography": "Bicol",
+      "assessment": "Assessments are incomplete because of restricted access. The briefing does not estimate a figure or extrapolate from other regions.",
+      "value": "not yet available"
+    }
+  },
+  "notices": {
+    "N-EV-AFFECTED": {
+      "title": "Conflicting affected population estimates — Eastern Visayas",
+      "body": "Available sources report different affected population estimates for Eastern Visayas, ranging from 420,000 to 445,000. Further verification is recommended. The NDRRMC figure of 420,000 is used as the provisional working estimate; the UN OCHA estimate of 445,000 has not been incorporated into the national total of 850,000.",
+      "recommendation": "Request the municipal breakdown from NDRRMC and the partner assessment method from UN OCHA before the totals are revised."
+    },
+    "N-FOOD": {
+      "title": "Food security assessment predates the crisis (20 October 2026)",
+      "body": "The available food security assessment predates the current crisis and may not accurately reflect post-disaster conditions. Food insecurity is likely to have increased following crop, livelihood and market losses.",
+      "recommendation": "Treat as pre-crisis context only. Seek a post-disaster rapid food security assessment from WFP or the food security cluster."
+    },
+    "N-BICOL-HEALTH": {
+      "title": "Healthcare infrastructure assessments incomplete — Bicol",
+      "body": "Healthcare infrastructure damage assessments remain incomplete in several affected communities. Additional field-level verification is required. Restricted humanitarian access in parts of Bicol means health service disruption there cannot yet be quantified.",
+      "recommendation": "Follow up with the health cluster and UNICEF once access to the affected municipalities is restored."
+    }
+  },
+  "evidence": {
+    "PH-001": {
+      "metric": "People affected (national total)",
+      "geography": "National",
+      "location": "p. 1 · Summary of affected population",
+      "note": "The national total uses the NDRRMC regional figure of 420,000 for Eastern Visayas."
+    },
+    "PH-002": {
+      "metric": "People displaced (national total)",
+      "geography": "National",
+      "location": "p. 1 · Status of displaced population"
+    },
+    "PH-003": {
+      "metric": "Houses damaged (national total)",
+      "geography": "National",
+      "location": "p. 1 · Housing"
+    },
+    "PH-004": {
+      "metric": "Evacuation centres open (national total)",
+      "geography": "National",
+      "location": "p. 1 · Evacuation centres"
+    },
+    "PH-005": {
+      "metric": "People affected",
+      "geography": "Eastern Visayas",
+      "location": "p. 2 · Table 1, Affected population by region",
+      "note": "Compiled from municipal reports. Several coastal municipalities had not yet reported at the time of publication."
+    },
+    "PH-006": {
+      "metric": "People affected",
+      "geography": "Eastern Visayas",
+      "location": "p. 2 · Regional overview",
+      "note": "OCHA notes that this estimate includes partner assessments not yet reflected in the government total."
+    },
+    "PH-007": {
+      "metric": "People affected",
+      "geography": "Bicol",
+      "location": "p. 1 · Affected population"
+    },
+    "PH-008": {
+      "metric": "People affected",
+      "geography": "Central Luzon",
+      "location": "p. 3 · Table 1, Affected population by region"
+    },
+    "PH-009": {
+      "metric": "Pre-crisis food security information",
+      "geography": "Eastern Visayas, Bicol & Central Luzon",
+      "location": "p. 2 · Key findings",
+      "note": "Assessment published on 20 October 2026, before the typhoon. No post-disaster food security assessment was found in the sample dataset.",
+      "value": "Pre-crisis assessment"
+    },
+    "PH-010": {
+      "metric": "Health facility damage assessment",
+      "geography": "Bicol",
+      "location": "p. 3 · Health",
+      "value": "Incomplete"
+    },
+    "PH-011": {
+      "metric": "People displaced, by region",
+      "geography": "Eastern Visayas, Bicol & Central Luzon",
+      "location": "p. 2 · Table 2, Displaced persons by region"
+    },
+    "PH-012": {
+      "metric": "People displaced",
+      "geography": "Eastern Visayas",
+      "location": "p. 1 · Key figures"
+    },
+    "PH-013": {
+      "metric": "Houses damaged, by region",
+      "geography": "Eastern Visayas, Bicol & Central Luzon",
+      "location": "p. 2 · Table 1, Housing damage by region"
+    },
+    "PH-014": {
+      "metric": "Evacuation centres open, by region",
+      "geography": "Eastern Visayas, Bicol & Central Luzon",
+      "location": "p. 2 · Table 1, Evacuation centres by region"
+    },
+    "PH-015": {
+      "metric": "Regions on the cyclone track",
+      "geography": "Eastern Visayas, Bicol & Central Luzon",
+      "location": "p. 1 · Track and intensity",
+      "value": "Eastern Visayas, Bicol & Central Luzon"
+    },
+    "PH-016": {
+      "metric": "Health facility status",
+      "geography": "Bicol",
+      "location": "p. 3 · Information gaps",
+      "value": "Not available"
+    },
+    "PH-017": {
+      "metric": "People affected (as stated in alert)",
+      "geography": "Eastern Visayas, Bicol & Central Luzon",
+      "location": "Section 2 · Scale of the crisis",
+      "note": "The alert figure matches the NDRRMC national total published the same day."
+    },
+    "PH-018": {
+      "metric": "People affected (national total, as cited)",
+      "geography": "National",
+      "location": "p. 1 · Situation overview",
+      "note": "OCHA attributes the national figure to NDRRMC, so it is not an independent corroboration."
+    }
+  },
+  "sources": {
+    "S-ALERT": {
+      "kind": "Member alert",
+      "coverage": "Eastern Visayas, Bicol & Central Luzon"
+    },
+    "S-NDRRMC-SR": {
+      "kind": "Government",
+      "coverage": "National (Eastern Visayas, Bicol & Central Luzon)"
+    },
+    "S-NDRRMC-IDA": {
+      "kind": "Government",
+      "coverage": "National (Eastern Visayas, Bicol & Central Luzon)"
+    },
+    "S-NDRRMC-RA": {
+      "kind": "Government",
+      "coverage": "Eastern Visayas (Region VIII) & Central Luzon (Region III)"
+    },
+    "S-DROMIC-DISP": {
+      "kind": "Government",
+      "coverage": "National (Eastern Visayas, Bicol & Central Luzon)"
+    },
+    "S-DROMIC-EC": {
+      "kind": "Government",
+      "coverage": "National (Eastern Visayas, Bicol & Central Luzon)"
+    },
+    "S-DROMIC-RA": {
+      "kind": "Government",
+      "coverage": "Bicol (Region V)"
+    },
+    "S-OCHA": {
+      "kind": "UN agency",
+      "coverage": "Eastern Visayas, Bicol & Central Luzon"
+    },
+    "S-IOM": {
+      "kind": "UN agency",
+      "coverage": "Eastern Visayas (Region VIII)"
+    },
+    "S-WFP": {
+      "kind": "UN agency",
+      "coverage": "Eastern Visayas, Bicol & Central Luzon"
+    },
+    "S-UNICEF": {
+      "kind": "UN agency",
+      "coverage": "Eastern Visayas, Bicol & Central Luzon"
+    },
+    "S-ACAPS": {
+      "kind": "Independent analysis",
+      "coverage": "Eastern Visayas, Bicol & Central Luzon"
+    },
+    "S-PAGASA": {
+      "kind": "Government",
+      "coverage": "Eastern Visayas, Bicol & Central Luzon"
+    }
+  },
+  "research": {
+    "stages": {
+      "analyse": {
+        "title": "Analysing the crisis alert",
+        "detail": "Extracting crisis type, location, scale and stated needs"
+      },
+      "regions": {
+        "title": "Identifying affected geographic regions",
+        "detail": "Resolving regions, provinces and administrative boundaries"
+      },
+      "gather": {
+        "title": "Gathering humanitarian intelligence",
+        "detail": "Collecting situation reports, assessments and baselines"
+      },
+      "cross": {
+        "title": "Cross-referencing trusted data sources",
+        "detail": "Matching figures across agencies, dates and geographies"
+      },
+      "detect": {
+        "title": "Detecting conflicting or missing information",
+        "detail": "Flagging discrepancies, outdated baselines and coverage gaps"
+      },
+      "compile": {
+        "title": "Compiling evidence and source references",
+        "detail": "Linking every figure to its evidence record"
+      },
+      "generate": {
+        "title": "Generating the humanitarian briefing note",
+        "detail": "Structuring sections for the decision-making panel"
+      }
+    }
+  },
+  "highlights": {}
+}
